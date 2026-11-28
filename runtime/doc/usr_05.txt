@@ -563,17 +563,17 @@ Once the packages are loaded, read about them at: >
 	:h vim9ls.txt
 
 ------------------------------------------------------------------------------
-Adding the mcp.viai package		*viaimcp-install* *package-mcp.viai*
+Adding the mcp.viai package		*mcp.viai-install* *package-mcp.viai*
 ------------------------------------------------------------------------------
 
 mcp.viai is a server of the Model Context Protocol (MCP), which gives an AI
 tool the ViAI help and a check of Vim scripts.  The AI tool starts the server
 with the command in the package, thus the package does not need to be loaded
 for that.  For Claude Code: >
-	claude mcp add viaimcp -- {runtime}/pack/dist/opt/mcp.viai/bin/viaimcp
+	claude mcp add mcpviai -- {runtime}/pack/dist/opt/mcp.viai/bin/mcpviai
 <{runtime} is the value of |$VIMRUNTIME| in ViAI.  On MS-Windows the command
-is bin\viaimcp.cmd.  The server runs "viai" from $PATH.  To run another ViAI,
-set $VIAIMCP_VIM to its name.
+is bin\mcpviai.cmd.  The server runs "viai" from $PATH.  To run another ViAI,
+set $MCPVIAI_VIM to its name.
 
 To read its help, add these lines to your vimrc file: >
 	if has('viai')
@@ -581,7 +581,7 @@ To read its help, add these lines to your vimrc file: >
 	endif
 <
 Once the package is loaded, read about it at: >
-	:h viaimcp.txt
+	:h mcpviai.txt
 
 ==============================================================================
 *05.6*	Adding a plugin					*add-plugin* *plugin*

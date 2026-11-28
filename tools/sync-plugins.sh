@@ -47,7 +47,7 @@ fi
 
 # The package of each plugin and its script with VERSION.
 packages=(lsp.vim vim9ls mcp.viai)
-scripts=(autoload/lsp.vim autoload/vim9ls.vim autoload/viaimcp.vim)
+scripts=(autoload/lsp.vim autoload/vim9ls.vim autoload/mcpviai.vim)
 repos=()
 for arg in "$@"; do
     repos+=("$(cd "$arg" && pwd)")

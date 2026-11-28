@@ -1,19 +1,19 @@
-*viaimcp.txt*	A Model Context Protocol server for ViAI help and Vim script
+*mcpviai.txt*	A Model Context Protocol server for ViAI help and Vim script
 
 Author:  Hirohito Higashi <h.east.727@gmail.com>
 License: Vim license, see |license|
 
 ==============================================================================
-CONTENTS					*viaimcp-contents*
+CONTENTS					*mcpviai-contents*
 
-1. Introduction				|viaimcp-introduction|
-2. Requirements				|viaimcp-requirements|
-3. Setup				|viaimcp-setup|
-4. Tools				|viaimcp-tools|
-5. Development				|viaimcp-development|
+1. Introduction				|mcpviai-introduction|
+2. Requirements				|mcpviai-requirements|
+3. Setup				|mcpviai-setup|
+4. Tools				|mcpviai-tools|
+5. Development				|mcpviai-development|
 
 ==============================================================================
-1. Introduction					*viaimcp-introduction*
+1. Introduction					*mcpviai-introduction*
 
 mcp.viai is a server of the Model Context Protocol (MCP) that gives an AI tool
 the help files of ViAI and a check of Vim script.  It is written in Vim9
@@ -21,66 +21,66 @@ script and runs in a ViAI of its own, which talks MCP on its stdin and stdout
 with the "mcp" channel mode, see |model-context-protocol|.
 
 The answers come from that ViAI: its help files, the help files of the
-plugins on the 'runtimepath' it is given, see |viaimcp-runtimepath|, and
+plugins on the 'runtimepath' it is given, see |mcpviai-runtimepath|, and
 what it reports when it reads a script.
 
 ==============================================================================
-2. Requirements					*viaimcp-requirements*
+2. Requirements					*mcpviai-requirements*
 
 ViAI 1.0.0050 or later, which has the "mcp" channel mode.  Vim itself does
 not have it.
 
 ==============================================================================
-3. Setup					*viaimcp-setup*
+3. Setup					*mcpviai-setup*
 
-Put mcp.viai on 'runtimepath' for this help and |viaimcp#Command()|, with a
+Put mcp.viai on 'runtimepath' for this help and |mcpviai#Command()|, with a
 plugin manager, vim-plug for instance: >
 	Plug 'viai-editor/mcp.viai'
 <There is no plugin/ directory in it, so ViAI runs none of it at startup.
 
 The server is started by the MCP client.  The command is in bin/: >
-	bin/viaimcp		(Unix)
-	bin\viaimcp.cmd		(MS-Windows)
-<It runs "viai" from $PATH; $VIAIMCP_VIM names another ViAI.
+	bin/mcpviai		(Unix)
+	bin\mcpviai.cmd		(MS-Windows)
+<It runs "viai" from $PATH; $MCPVIAI_VIM names another ViAI.
 
 For Claude Code: >
-	claude mcp add viaimcp -- /path/to/mcp.viai/bin/viaimcp
+	claude mcp add mcpviai -- /path/to/mcp.viai/bin/mcpviai
 <
-						*viaimcp#Command()*
-viaimcp#Command()
+						*mcpviai#Command()*
+mcpviai#Command()
 		Returns the command that starts the server as a |List|: the
 		console program of this ViAI with "--clean", "--stdio-channel",
-		the 'runtimepath' of this ViAI, see |viaimcp-runtimepath|, and
+		the 'runtimepath' of this ViAI, see |mcpviai-runtimepath|, and
 		"-S" with the script of the server.  Throws an error when this
 		is not ViAI 1.0.0050 or later.
 
-						*viaimcp-runtimepath*
+						*mcpviai-runtimepath*
 The server is started with "--clean", which reads no vimrc and no plugin,
 thus the plugins of the user are not on 'runtimepath'.  The environment
-variable $VIAIMCP_RUNTIMEPATH gives the 'runtimepath' to use: the help files
+variable $MCPVIAI_RUNTIMEPATH gives the 'runtimepath' to use: the help files
 of the plugins on it are found and so are the scripts that a checked script
 imports by name.  Nothing on it is run.  The help files of the ViAI of the
 server are always found.
 
 Get the value from your ViAI with your vimrc, for Claude Code on Unix: >
-	claude mcp add viaimcp \
-		-e VIAIMCP_RUNTIMEPATH="$(viai -u ~/.vimrc -i NONE -es \
+	claude mcp add mcpviai \
+		-e MCPVIAI_RUNTIMEPATH="$(viai -u ~/.vimrc -i NONE -es \
 		-c 'call writefile([&rtp], "/dev/stdout")' -c 'qa!')" \
-		-- /path/to/mcp.viai/bin/viaimcp
+		-- /path/to/mcp.viai/bin/mcpviai
 <"-es" reads no vimrc, thus "-u" names it.  After changing the plugins, run
-"claude mcp remove viaimcp" and the command again.  On other systems get the
+"claude mcp remove mcpviai" and the command again.  On other systems get the
 value with ":echo &rtp" in your ViAI.
 
 ==============================================================================
-4. Tools					*viaimcp-tools*
+4. Tools					*mcpviai-tools*
 
-						*viaimcp-viai_help_search*
+						*mcpviai-viai_help_search*
 viai_help_search {pattern}
 		Lists the help tags that match the Vim regular expression
 		{pattern}, with the help file each is in, at most 50.  The
 		tags are those of the "doc/tags" files in 'runtimepath'.
 
-						*viaimcp-viai_help_read*
+						*mcpviai-viai_help_read*
 viai_help_read {tag}
 		Returns the help text of {tag}: from the line of the tag to
 		the line before the next tag that follows an empty line.  For
@@ -90,7 +90,7 @@ viai_help_read {tag}
 		returned.  The first line is the help file and the line
 		number where the text starts.  {tag} is matched exactly.
 
-						*viaimcp-viai_vimscript_check*
+						*mcpviai-viai_vimscript_check*
 viai_vimscript_check {path}
 viai_vimscript_check {source}
 		Checks a Vim script without running it: another ViAI reads it
@@ -108,7 +108,7 @@ argument missing or of the wrong type, an invalid pattern, a tag or a file
 that is not found.
 
 ==============================================================================
-5. Development					*viaimcp-development*
+5. Development					*mcpviai-development*
 
 The tests are in test/.  They start the server with the ViAI that runs
 them: >

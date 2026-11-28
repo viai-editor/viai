@@ -5,11 +5,11 @@ vim9script
 # Maintainer: Hirohito Higashi <h.east.727@gmail.com>
 #
 # A client starts it as
-#     viai --clean --stdio-channel -S /path/to/autoload/viaimcp.vim
+#     viai --clean --stdio-channel -S /path/to/autoload/mcpviai.vim
 # and talks MCP to it on stdin and stdout.  Command() is that command line
 # for the ViAI it is called in, with its 'runtimepath'.
 
-import autoload './viaimcp/tools.vim'
+import autoload './mcpviai/tools.vim'
 
 export const VERSION = '0.1.001'
 
@@ -41,17 +41,17 @@ export def Command(): list<string>
     endif
   endif
   return [vim, '--clean', '--stdio-channel',
-    '--cmd', 'let $VIAIMCP_RUNTIMEPATH = ' .. string(&runtimepath),
+    '--cmd', 'let $MCPVIAI_RUNTIMEPATH = ' .. string(&runtimepath),
     '-S', SCRIPT]
 enddef
 
 # With --clean the plugins of the user are not on 'runtimepath':
-# $VIAIMCP_RUNTIMEPATH gives the value to use.  Nothing on it is run.
+# $MCPVIAI_RUNTIMEPATH gives the value to use.  Nothing on it is run.
 def SetRuntimepath()
-  if $VIAIMCP_RUNTIMEPATH == ''
+  if $MCPVIAI_RUNTIMEPATH == ''
     return
   endif
-  &runtimepath = $VIAIMCP_RUNTIMEPATH
+  &runtimepath = $MCPVIAI_RUNTIMEPATH
   # The help of this ViAI is always there.
   if index(split(&runtimepath, ','), $VIMRUNTIME) < 0
     &runtimepath ..= ',' .. escape($VIMRUNTIME, ' ,')
@@ -146,7 +146,7 @@ if index(v:argv, '--stdio-channel') >= 0
 endif
 
 # test/run sets this to have every :def compiled as the script is read.
-if $VIAIMCP_COMPILE_CHECK != ''
+if $MCPVIAI_COMPILE_CHECK != ''
   defcompile
 endif
 
