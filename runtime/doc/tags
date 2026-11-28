@@ -9160,6 +9160,7 @@ mbyte-options	mbyte.txt	/*mbyte-options*
 mbyte-terminal	mbyte.txt	/*mbyte-terminal*
 mbyte-utf8	mbyte.txt	/*mbyte-utf8*
 mbyte.txt	mbyte.txt	/*mbyte.txt*
+mcp.viai-install	usr_05.txt	/*mcp.viai-install*
 menu-changes-5.4	version5.txt	/*menu-changes-5.4*
 menu-examples	gui.txt	/*menu-examples*
 menu-lazyload	gui.txt	/*menu-lazyload*
@@ -11718,7 +11719,6 @@ viai-vimruntime	viai.txt	/*viai-vimruntime*
 viai.txt	viai.txt	/*viai.txt*
 viai_version-variable	eval.txt	/*viai_version-variable*
 viai_versionlong-variable	eval.txt	/*viai_versionlong-variable*
-viaimcp-install	usr_05.txt	/*viaimcp-install*
 vib	motion.txt	/*vib*
 vietnamese	vietnamese.txt	/*vietnamese*
 vietnamese-ime_diff	vietnamese.txt	/*vietnamese-ime_diff*
