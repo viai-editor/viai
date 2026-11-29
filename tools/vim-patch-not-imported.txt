@@ -17,3 +17,5 @@ vim-patch:cc82314: runtime(help): Update syntax, disable Vim comment strings -- 
 vim-patch:325febb: CI: Linux jobs fail when ddebs.ubuntu.com is out of sync -- N/A #382
 vim-patch:9.2.1418: tests: Test_list_length_as_index() fails since 9.2.1411 -- N/A #417
 vim-patch:d946f20: CI: fail early if python2 is not installed via Chocolatey -- N/A #417
+vim-patch:9.2.1434: tests: Test_client_server() fails at times on Windows CI -- N/A #436
+vim-patch:3909960: CI: coverage data of the Windows tests may get corrupted -- N/A #436
