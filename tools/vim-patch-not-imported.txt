@@ -20,3 +20,8 @@ vim-patch:d946f20: CI: fail early if python2 is not installed via Chocolatey -- 
 vim-patch:9.2.1434: tests: Test_client_server() fails at times on Windows CI -- N/A #436
 vim-patch:3909960: CI: coverage data of the Windows tests may get corrupted -- N/A #436
 vim-patch:9.2.1440: No way to refresh matches while completion is active -- Declined #455
+vim-patch:9.2.1457: Test_clipmethod_order() fails now and then -- N/A #478
+vim-patch:9.2.1462: listener reports the deletion of every line as leaving no line -- N/A #478
+vim-patch:9.2.1463: cursor shape of a term window stays after its job ended -- N/A #478
+vim-patch:9.2.1470: Patch 9.2.1440 was low quality -- N/A #478
+vim-patch:76a14c7: runtime(help): URL is highlighted together with the text after it -- N/A #478
