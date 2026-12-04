@@ -8923,7 +8923,8 @@ f_has(typval_T *argvars, typval_T *rettv)
 		     || (major == VIM_VERSION_MAJOR
 			 && (minor < VIM_VERSION_MINOR
 			     || (minor == VIM_VERSION_MINOR
-				 && has_patch(atoi(end + 3))))));
+				 && has_patch(atoi(end + 3))))))
+		    && !viai_vim_patch_declined(major, minor, atoi(end + 3));
 	    }
 	}
 	else if (SAFE_isdigit(name[5]))

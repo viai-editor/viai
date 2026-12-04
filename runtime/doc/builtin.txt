@@ -13680,7 +13680,8 @@ There are three types of features:
 <							*has-patch*
 3.  Beyond a certain version or at a certain version and including a specific
     patch.  The "patch-7.4.248" feature means that the Vim version is 7.5 or
-    later, or it is version 7.4 and patch 248 was included.  Example: >
+    later, or it is version 7.4 and patch 248 was included.  In ViAI it is
+    false for a declined patch, see |viai-version|.  Example: >
 	:if has("patch-7.4.248")
 <    Note that it's possible for patch 248 to be omitted even though 249 is
     included.  Only happens when cherry-picking patches.

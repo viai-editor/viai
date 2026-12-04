@@ -152,8 +152,10 @@ types, script reloading or error paths should be checked for memory errors
   tokens in the git log and in `tools/vim-patch-not-imported.txt` and adds
   the missing numbers to `included_patches[]`, so that `has('patch-...')`
   is true for them.  A declined patch is added as a comment, e.g.
-  `// 1246,`, so that `has('patch-...')` stays false.  The workflow pushes
-  the commit to master itself.
+  `// 1246,`, so that `has('patch-...')` stays false.  A declined patch of
+  an older Vim version is added to `viai_declined_vim_patches[]`, so that
+  `has('patch-...')` stays false after the Vim version changed.  The
+  workflow pushes the commit to master itself.
 - **An imported Vim commit** is authored by the ViAI maintainer and keeps
   the message from Vim, with these changes:
     - The subject is the token followed by the subject from Vim without

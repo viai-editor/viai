@@ -745,6 +745,8 @@ static char *(features[]) =
 static int viai_included_patches[] =
 {   /* Add new patch number below this line */
 /**/
+    59,
+/**/
     58,
 /**/
     57,
@@ -3811,6 +3813,19 @@ static int included_patches[] =
 };
 
 /*
+ * Vim patches of older Vim versions that ViAI declined, as in v:versionlong:
+ * 9021440 is 9.2.1440.  has("patch-x.y.z") is false for them.  The declined
+ * patches of the current version are comments in included_patches[].
+ * Updated by tools/update-included-patches.sh.
+ */
+#ifdef FEAT_EVAL
+static int viai_declined_vim_patches[] =
+{
+    0	// keeps the list valid C when it is empty
+};
+#endif
+
+/*
  * Place to put a short description when adding a feature with a patch.
  * Keep it short, e.g.,: "relative numbers", "persistent undo".
  * Also add a comment marker to separate the lines.
@@ -3882,6 +3897,24 @@ has_viai_patch(int n)
 {
     return patch_in_list(viai_included_patches,
 			       (int)ARRAY_LENGTH(viai_included_patches), n);
+}
+
+/*
+ * Return true if ViAI declined Vim patch "major"."minor"."n" of an older Vim
+ * version.
+ */
+    bool
+viai_vim_patch_declined(int major, int minor, int n)
+{
+    long	versionlong;
+
+    if (n < 1 || n > 9999)
+	return false;
+    versionlong = (major * 100L + minor) * 10000L + n;
+    for (int i = 0; i < (int)ARRAY_LENGTH(viai_declined_vim_patches); ++i)
+	if (viai_declined_vim_patches[i] == versionlong)
+	    return true;
+    return false;
 }
 #endif
 
