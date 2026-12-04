@@ -361,6 +361,7 @@ NEW_TESTS = \
 	test_vartabs \
 	test_version \
 	test_viai_config \
+	test_viai_version \
 	$(TEST_VIM9) \
 	test_viminfo \
 	test_vimscript \
@@ -632,6 +633,7 @@ NEW_TESTS_RES = \
 	test_usercommands.res \
 	test_vartabs.res \
 	test_viai_config.res \
+	test_viai_version.res \
 	$(TEST_VIM9_RES) \
 	test_viminfo.res \
 	test_vimscript.res \

@@ -153,6 +153,10 @@ Example: >
 	  " settings for ViAI only
 	endif
 <
+has("patch-9.2.1440") is false for a Vim patch that ViAI declined, also when
+its Vim version is older than the current one.  In Vim it is true for every
+patch of an older Vim version, see |has-patch|.
+
 ==============================================================================
 4. User configuration				*viai-config*
 

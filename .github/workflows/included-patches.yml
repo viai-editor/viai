@@ -1,5 +1,6 @@
 # Adds the Vim patches merged into master to included_patches[] in
-# src/version.c, and the declined ones as comments, see
+# src/version.c, the declined ones as comments and the declined ones of older
+# Vim versions to viai_declined_vim_patches[], see
 # tools/update-included-patches.sh.  The commit is pushed
 # to master directly, so that the nightly build of viai-win32-installer
 # finds the numbers; that workflow waits until this one has finished.
@@ -93,6 +94,8 @@ jobs:
             added=$(patches "")
             declined=$(patches declined)
             not_declined=$(patches "not declined")
+            declined_before=$(patches "declined before")
+            not_declined_before=$(patches "not declined before")
             problem=
             solution=
             if [ -n "$added" ]; then
@@ -102,8 +105,13 @@ jobs:
               solution="Add $added to included_patches[]."
             elif [ -n "$declined" ]; then
               subject="included_patches[] does not show declined Vim patches"
-            else
+            elif [ -n "$declined_before" ]; then
+              subject="has('patch-...') is true for declined Vim patches"
+            elif [ -n "$not_declined" ]; then
               subject="included_patches[] shows Vim patches as declined"
+            else
+              subject="has('patch-...') is false for Vim patches"
+              subject="$subject that are not declined"
             fi
             if [ -n "$declined" ]; then
               case $declined in
@@ -118,6 +126,19 @@ jobs:
               problem="$problem  included_patches[] shows the Vim"
               problem="$problem $not_declined as declined."
               solution="$solution  Remove the comment for $not_declined."
+            fi
+            if [ -n "$declined_before" ]; then
+              problem="$problem  has('patch-...') is true for the declined"
+              problem="$problem Vim $declined_before of an older Vim version."
+              solution="$solution  Add $declined_before to"
+              solution="$solution viai_declined_vim_patches[]."
+            fi
+            if [ -n "$not_declined_before" ]; then
+              problem="$problem  has('patch-...') is false for the Vim"
+              problem="$problem $not_declined_before of an older Vim version,"
+              problem="$problem which is no longer declined."
+              solution="$solution  Remove $not_declined_before from"
+              solution="$solution viai_declined_vim_patches[]."
             fi
             # Prints "$2" after the label "$1", folded and indented.
             wrap() {
