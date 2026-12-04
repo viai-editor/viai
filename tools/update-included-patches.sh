@@ -36,7 +36,9 @@ version=$(awk '$1 == "#define" { v[$2] = $3 }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-# Prints the patch number of a line starting with a "vim-patch:" token.
+# Prints the patch number of a line starting with a "vim-patch:" token.  The
+# release patch (9.3.0000) is skipped, the 0 that ends included_patches[]
+# stands for it.
 number='
     function number(line,    rest)
     {
@@ -46,6 +48,8 @@ number='
         if (rest !~ /^[0-9]+: / || rest ~ /^[0-9]+:partial: /)
             return ""
         sub(/:.*/, "", rest)
+        if (rest + 0 == 0)
+            return ""
         return rest + 0
     }'
 
