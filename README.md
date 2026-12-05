@@ -6,10 +6,9 @@
 
 [![GitHub CI](https://github.com/viai-editor/viai/actions/workflows/ci.yml/badge.svg)](https://github.com/viai-editor/viai/actions/workflows/ci.yml)
 
-ViAI (pronounced "vee-eye") is a fork of [Vim](https://github.com/vim/vim).
-
-ViAI has no generative AI built in.  What it offers is checking a Vim9
-script for errors before the script runs.
+ViAI (pronounced "vee-eye") is a fork of [Vim](https://github.com/vim/vim).\
+It has no generative AI built in.  What it offers is checking a Vim9 script
+for errors before the script runs.
 
 ## What is ViAI?
 
