@@ -6,8 +6,7 @@
 
 [![GitHub CI](https://github.com/viai-editor/viai/actions/workflows/ci.yml/badge.svg)](https://github.com/viai-editor/viai/actions/workflows/ci.yml)
 
-ViAI (pronounced "vee-eye") is a fork of [Vim](https://github.com/vim/vim),
-being developed by Hirohito Higashi (h-east), a former Vim maintainer.
+ViAI (pronounced "vee-eye") is a fork of [Vim](https://github.com/vim/vim).
 
 ViAI has no generative AI built in.  What it offers is checking a Vim9
 script for errors before the script runs.
@@ -128,7 +127,6 @@ ViAI is maintained by Hirohito Higashi ([@h-east](https://github.com/h-east)).
 
 ## Sponsoring
 
-If you find ViAI useful, you can sponsor its maintainer, Hirohito Higashi,
-on [GitHub Sponsors](https://github.com/sponsors/h-east).  This money does
-not go to the children in Uganda; to help them, see the License section
-above.
+If you find ViAI useful, you can sponsor its maintainer on
+[GitHub Sponsors](https://github.com/sponsors/h-east).  This money does not
+go to the children in Uganda; to help them, see the License section above.
