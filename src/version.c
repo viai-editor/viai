@@ -745,6 +745,8 @@ static char *(features[]) =
 static int viai_included_patches[] =
 {   /* Add new patch number below this line */
 /**/
+    60,
+/**/
     59,
 /**/
     58,
@@ -4096,6 +4098,32 @@ list_patches(char *title, int *patches, int len)
     }
 }
 
+/*
+ * Print the range of the Vim patches, from 1 to the highest one in
+ * included_patches[], and how many patches in that range are not included.
+ */
+    static void
+list_vim_patches(void)
+{
+    int		highest = included_patches[0];
+    // The list ends in patch zero.
+    int		missing = highest - ((int)ARRAY_LENGTH(included_patches) - 1);
+    char	buf[200];
+
+    if (highest == 0)
+	return;
+    msg_puts(_("\nIncluded Vim patches: "));
+    if (highest > 1)
+	msg_puts("1-");
+    msg_outnum((long)highest);
+    if (missing > 0)
+    {
+	vim_snprintf(buf, sizeof(buf),
+		_(" (%d not included, see :help viai-vim-patches)"), missing);
+	msg_puts(buf);
+    }
+}
+
     void
 list_version(void)
 {
@@ -4112,8 +4140,7 @@ list_version(void)
 			       (int)ARRAY_LENGTH(viai_included_patches));
     msg_puts(_("\nViAI is a modified version of Vim "));
     msg_puts(VIM_VERSION_SHORT);
-    list_patches(_("\nIncluded Vim patches: "), included_patches,
-				    (int)ARRAY_LENGTH(included_patches));
+    list_vim_patches();
 #ifdef MSWIN
 # ifdef FEAT_GUI_MSWIN
 #  ifdef VIMDLL
