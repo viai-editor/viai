@@ -11719,6 +11719,8 @@ viai-policy	viai.txt	/*viai-policy*
 viai-programs	viai.txt	/*viai-programs*
 viai-sponsor	viai.txt	/*viai-sponsor*
 viai-version	viai.txt	/*viai-version*
+viai-vim-patches	viai.txt	/*viai-vim-patches*
+viai-vim-patches-not-imported	viai.txt	/*viai-vim-patches-not-imported*
 viai-viminfo	viai.txt	/*viai-viminfo*
 viai-vimruntime	viai.txt	/*viai-vimruntime*
 viai.txt	viai.txt	/*viai.txt*

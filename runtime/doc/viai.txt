@@ -1,4 +1,4 @@
-*viai.txt*	For ViAI version 1.0.  Last change: 2026 Dec 04
+*viai.txt*	For ViAI version 1.0.  Last change: 2026 Dec 05
 
 
 		  VIAI REFERENCE MANUAL
@@ -43,6 +43,7 @@ where it mentions Vim.
   Python 3, see |viai-interfaces|.
 - ViAI adds features of its own, while keeping compatibility with Vim as far
   as possible.
+						*viai-vim-patches-not-imported*
 - The patches of Vim are imported into ViAI as a rule.  The ones that are
   not imported are listed in:
   https://github.com/viai-editor/viai/blob/master/tools/vim-patch-not-imported.txt
@@ -137,7 +138,8 @@ installing ViAI does not replace them.
 ViAI has its own version number, starting at 1.0, and its own patch
 numbers.  The intro screen and |:version| show the ViAI version and the
 version of Vim that ViAI is based on.  ":version" lists the ViAI patches as
-"Included patches" and the Vim patches as "Included Vim patches".
+"Included patches" and the Vim patches as "Included Vim patches", see
+|viai-vim-patches|.
 
 |v:version|, |v:versionlong| and has("patch-9.2.1186") report the Vim
 version, so that plugins written for Vim keep working.  |v:viai_version| and
@@ -156,6 +158,18 @@ Example: >
 has("patch-9.2.1440") is false for a Vim patch that ViAI declined, also when
 its Vim version is older than the current one.  In Vim it is true for every
 patch of an older Vim version, see |has-patch|.
+
+							*viai-vim-patches*
+":version" shows the range of the Vim patches from 1 to the highest included
+one, with the number of patches in that range that are not included.
+Example: >
+    Included Vim patches: 1-1470 (2 not included, see :help viai-vim-patches)
+<
+To list the patches that are not included: >
+    :echo range(1, v:versionlong % 10000)->filter('!has(printf("patch-%d.%d.%d", v:version / 100, v:version % 100, v:val))')
+<
+The Vim patches that are not imported are listed with the reason, see
+|viai-vim-patches-not-imported|.
 
 ==============================================================================
 4. User configuration				*viai-config*
