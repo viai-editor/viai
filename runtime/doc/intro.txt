@@ -209,7 +209,7 @@ introduce Y2K problems, but those are not really part of Vim itself.
 
 Most of Vim was created by Bram Moolenaar <Bram@vim.org> |Bram-Moolenaar|.
 
-ViAI is maintained by Hirohito Higashi (h-east), see |viai|.
+ViAI is maintained by Hirohito Higashi (h-east), see |viai-credits|.
 
 Parts of the documentation come from several Vi manuals, written by:
 	W.N. Joy

@@ -1,4 +1,4 @@
-*viai.txt*	For ViAI version 1.0.  Last change: 2026 Dec 05
+*viai.txt*	For ViAI version 1.0.  Last change: 2026 Dec 06
 
 
 		  VIAI REFERENCE MANUAL
@@ -7,8 +7,7 @@
 Differences between ViAI and Vim		*viai* *ViAI*
 
 ViAI (Vim Advanced Integrated, pronounced "vee-eye") is a modified version of
-Vim, being developed by Hirohito Higashi (h-east), a former Vim maintainer.
-This file describes the development policy of ViAI and lists where ViAI
+Vim.  This file describes the development policy of ViAI and lists where ViAI
 differs from Vim.  The rest of the documentation applies to ViAI as well, also
 where it mentions Vim.
 
@@ -24,7 +23,8 @@ where it mentions Vim.
 10. Additional features		|viai-additional-features|
 11. Language interfaces		|viai-interfaces|
 12. License			|viai-license|
-13. Sponsoring			|viai-sponsor|
+13. Credits			|viai-credits|
+14. Sponsoring			|viai-sponsor|
 
 ==============================================================================
 1. Development policy				*viai-policy*
@@ -321,10 +321,17 @@ To contact the ViAI maintainer, open an issue at:
 	https://github.com/viai-editor/viai/issues
 
 ==============================================================================
-13. Sponsoring					*viai-sponsor*
+13. Credits					*viai-credits*
 
-If you find ViAI useful, you can sponsor its maintainer, Hirohito Higashi,
-on GitHub Sponsors:
+Most of Vim was created by Bram Moolenaar.  Many thanks to him and to everyone
+who has contributed to Vim, see |credits|.
+
+ViAI is maintained by Hirohito Higashi (h-east).
+
+==============================================================================
+14. Sponsoring					*viai-sponsor*
+
+If you find ViAI useful, you can sponsor its maintainer on GitHub Sponsors:
 	https://github.com/sponsors/h-east
 
 This money does not go to the children in Uganda.  To help them, see
