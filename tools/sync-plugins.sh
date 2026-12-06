@@ -7,10 +7,11 @@
 # Each argument is a git clone of https://github.com/h-east/lsp.vim,
 # https://github.com/h-east/vim9ls or https://github.com/viai-editor/mcp.viai.
 # The files committed at its HEAD replace the package directory, except those
-# only needed to develop the plugin.  Nothing is done when the versions of
-# all plugins are those of their packages.  Nothing is copied unless the
-# tracked files of all clones are as committed and their tests pass with
-# src/viai, which has to be built.
+# only needed to develop the plugin.  doc/tags is made with :helptags of
+# src/viai, since the one committed may lag behind the help.  Nothing is done
+# when the versions of all plugins are those of their packages.  Nothing is
+# copied unless the tracked files of all clones are as committed and their
+# tests pass with src/viai, which has to be built.
 # Prints the test results, the version and the commit of each plugin, and the
 # commit message, whose subject is e.g.
 # "runtime(vim9ls): bundled vim9ls is older than 0.1.039".
@@ -140,11 +141,19 @@ check()
 sync()
 {
     local repo=$1 dir=runtime/pack/dist/opt/$2
+    local helptags='try | exe "helptags" fnameescape($SYNC_DOC)'
+    helptags+=' | catch | call writefile([v:exception], "/dev/stderr")'
+    helptags+=' | cquit | endtry'
 
     rm -rf "$dir"
     mkdir -p "$dir"
     (cd "$repo" && git archive HEAD -- . ':!.github' ':!.gitignore' \
         ':!README.md' ':!demo' ':!test' ':!tools') | tar -x -C "$dir"
+    if [ -d "$dir/doc" ] && ! SYNC_DOC=$dir/doc "$VIMPROG" --clean -es \
+        -c "$helptags" -c 'qa!'; then
+        echo "$2: :helptags failed" >&2
+        exit 1
+    fi
     printf '%s %s %s\n' "$2" "$(version < "$dir/$3")" \
         "$(cd "$repo" && git rev-parse --short=7 HEAD)"
 }
