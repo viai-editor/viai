@@ -25,3 +25,4 @@ vim-patch:9.2.1462: listener reports the deletion of every line as leaving no li
 vim-patch:9.2.1463: cursor shape of a term window stays after its job ended -- N/A #478
 vim-patch:9.2.1470: Patch 9.2.1440 was low quality -- N/A #478
 vim-patch:76a14c7: runtime(help): URL is highlighted together with the text after it -- N/A #478
+vim-patch:1ce1cee: runtime(doc): typos and inconsistent formatting in if_mzsch.txt -- N/A #514
