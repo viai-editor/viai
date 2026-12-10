@@ -1,4 +1,4 @@
-*builtin.txt*	For ViAI version 1.0.  Last change: 2026 Nov 28
+*builtin.txt*	For ViAI version 1.0.  Last change: 2026 Dec 09
 
 
 		  VIAI REFERENCE MANUAL
@@ -13700,7 +13700,7 @@ all_builtin_terms	Compiled with all builtin terminals enabled. (always
 amiga			Amiga version of Vim.
 android			Android version of Vim. *android*
 arabic			Compiled with Arabic support |Arabic|.
-arp			Compiled with ARP support (Amiga).
+arp			Support for ARP (Amiga) was removed.
 autocmd			Compiled with autocommand support. (always true)
 autochdir		Compiled with support for 'autochdir'
 autoservername		Automatically enable |clientserver|

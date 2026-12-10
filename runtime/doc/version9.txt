@@ -1,4 +1,4 @@
-*version9.txt*	For ViAI version 1.0.  Last change: 2026 Nov 21
+*version9.txt*	For ViAI version 1.0.  Last change: 2026 Dec 09
 
 
 		  VIAI REFERENCE MANUAL
@@ -52725,6 +52725,7 @@ Changed ~
   'comments'.
 - |:delete| accepts |ex-flags| after the register and count also without
   white space.
+- Amiga: Removed arp support as of 9.2.1505.
 
 							*added-9.3*
 Added ~
