@@ -15,7 +15,7 @@ import autoload './lsp/select.vim'
 import autoload './lsp/semtok.vim'
 import autoload './lsp/util.vim'
 
-const VERSION = '0.2.059'
+const VERSION = '0.2.064'
 
 # Values of the "textDocumentSync" server capability.
 const SYNC_NONE = 0
@@ -750,7 +750,7 @@ def DrawProgress()
       ->mapnew((_, key) => ProgressParts(progress[key])
         ->filter((_, s) => !s->empty())->join(' '))
     echo lines->empty() ? ''
-      : util.Truncate('lsp: ' .. lines[-1], v:echospace)
+      : util.ForEcho('lsp: ' .. lines[-1])
     return
   endif
   if lines->empty()
@@ -4419,6 +4419,24 @@ export def Diagnostics()
   diag.ToList(bufnr('%'), Setting('location_list'))
 enddef
 
+# |:LspDiagPrev| and |:LspDiagNext|, and the mappings for them.  "level" is
+# the least severe kind to stop at, all of them when empty; the start of its
+# name is enough.
+export def DiagMove(forward: bool, count: number, level: string = '')
+  var severity = level->empty() ? len(diag.LEVELS)
+    : diag.LEVELS->indexof((_, l) => l->stridx(level) == 0) + 1
+  if severity == 0
+    util.ErrorMsg('not a severity: ' .. level)
+  elseif !diag.Move(forward, count, severity)
+    util.WarningMsg('no ' .. (forward ? 'later' : 'earlier') .. ' diagnostic')
+  endif
+enddef
+
+# What |:LspDiagPrev| and |:LspDiagNext| can be given.
+export def DiagLevels(): list<string>
+  return diag.LEVELS->copy()
+enddef
+
 # The workspace pull runs on its own; this is what shows what it has
 # reported, an open buffer included.
 const WORKSPACE_TITLE = 'LSP workspace diagnostics'
@@ -4536,7 +4554,7 @@ export def WorkspaceDiagnostics()
     copen
   endif
   if !note->empty()
-    echo util.Truncate(note, v:echospace)
+    echo util.ForEcho(note)
   endif
 enddef
 
