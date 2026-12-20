@@ -28,3 +28,4 @@ vim-patch:76a14c7: runtime(help): URL is highlighted together with the text afte
 vim-patch:1ce1cee: runtime(doc): typos and inconsistent formatting in if_mzsch.txt -- N/A #514
 vim-patch:29e5d87: CI does not regenerate the help tags before checking them -- N/A #525
 vim-patch:1725a6b: runtime(doc): help for "lsp" and "dap" channel modes lacks links -- N/A #525
+vim-patch:9.2.1560: GTK4: XIM is not enabled since 9.2.1500 -- N/A #611
