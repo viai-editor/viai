@@ -11,7 +11,7 @@ vim9script
 
 import autoload './mcpviai/tools.vim'
 
-export const VERSION = '0.1.003'
+export const VERSION = '0.1.004'
 
 const SCRIPT = expand('<sfile>:p')
 
