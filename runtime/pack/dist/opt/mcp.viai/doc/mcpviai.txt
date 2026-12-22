@@ -10,7 +10,8 @@ CONTENTS					*mcpviai-contents*
 2. Requirements				|mcpviai-requirements|
 3. Setup				|mcpviai-setup|
 4. Tools				|mcpviai-tools|
-5. Development				|mcpviai-development|
+5. Functions				|mcpviai-functions|
+6. Development				|mcpviai-development|
 
 ==============================================================================
 1. Introduction					*mcpviai-introduction*
@@ -33,28 +34,42 @@ not have it.
 ==============================================================================
 3. Setup					*mcpviai-setup*
 
-Put mcp.viai on 'runtimepath' for this help and |mcpviai#Command()|, with a
-plugin manager, vim-plug for instance: >
-	Plug 'viai-editor/mcp.viai'
-<There is no plugin/ directory in it, so ViAI runs none of it at startup.
+ViAI comes with mcp.viai, in $VIMRUNTIME/pack/dist/opt/mcp.viai, see
+|package-mcp.viai|.  It can also be installed with a plugin manager, see
+|mcpviai-help|.
 
-The server is started by the MCP client.  The command is in bin/: >
+Registering the server				*mcpviai-register*
+
+The MCP client, such as Claude Code, starts the server: registering it with
+the client is the only step that is needed.  The command is in the bin/
+directory of mcp.viai: >
 	bin/mcpviai		(Unix)
 	bin\mcpviai.cmd		(MS-Windows)
 <It runs "viai" from $PATH; $MCPVIAI_VIM names another ViAI.
 
-For Claude Code: >
-	claude mcp add mcpviai -- /path/to/mcp.viai/bin/mcpviai
-<
-						*mcpviai#Command()*
-mcpviai#Command()
-		Returns the command that starts the server as a |List|: the
-		console program of this ViAI with "--clean", "--stdio-channel",
-		the 'runtimepath' of this ViAI, see |mcpviai-runtimepath|, and
-		"-S" with the script of the server.  Throws an error when this
-		is not ViAI 1.0.0050 or later.
+For Claude Code on Unix, with the mcp.viai that comes with ViAI: >
+	claude mcp add -s user mcpviai -- \
+		{runtime}/pack/dist/opt/mcp.viai/bin/mcpviai
+<{runtime} is the value of $VIMRUNTIME, which ":echo $VIMRUNTIME" shows in
+ViAI.  With "-s user" Claude Code uses the server in every directory, without
+it only in the current one.  To change the registration, run
+"claude mcp remove -s user mcpviai" and then "claude mcp add" again.
 
-						*mcpviai-runtimepath*
+Checking it					*mcpviai-check*
+
+"claude mcp list" shows whether Claude Code can connect to the server, and
+so does "/mcp" in Claude Code.  When it cannot, check that the command runs
+ViAI 1.0.0050 or later, see |mcpviai-requirements|.
+
+Using it					*mcpviai-usage*
+
+Ask the AI tool about the ViAI help or a Vim script, and it uses the tools of
+the server when it needs them, see |mcpviai-tools|.  For instance: >
+	What does 'clipmethod' do in ViAI?
+	Check ~/.viai/plugin/foo.vim for errors.
+<
+Help of your plugins				*mcpviai-runtimepath*
+
 The server is started with "--clean", which reads no vimrc and no plugin,
 thus the plugins of the user are not on 'runtimepath'.  The environment
 variable $MCPVIAI_RUNTIMEPATH gives the 'runtimepath' to use: the help files
@@ -62,14 +77,26 @@ of the plugins on it are found and so are the scripts that a checked script
 imports by name.  Nothing on it is run.  The help files of the ViAI of the
 server are always found.
 
-Get the value from your ViAI with your vimrc, for Claude Code on Unix: >
-	claude mcp add mcpviai \
-		-e MCPVIAI_RUNTIMEPATH="$(viai -u ~/.vimrc -i NONE -es \
-		-c 'call writefile([&rtp], "/dev/stdout")' -c 'qa!')" \
-		-- /path/to/mcp.viai/bin/mcpviai
-<"-es" reads no vimrc, thus "-u" names it.  After changing the plugins, run
-"claude mcp remove mcpviai" and the command again.  On other systems get the
-value with ":echo &rtp" in your ViAI.
+The command that |mcpviai#Command()| returns sets it to the 'runtimepath' of
+the ViAI it is called in.  To register it for Claude Code, run in your ViAI: >
+	:packadd mcp.viai
+	:let cmd = mcpviai#Command()->map('shellescape(v:val, 1)')->join()
+	:exe '!claude mcp add -s user mcpviai --' cmd
+<":packadd" is not needed when mcp.viai is already on 'runtimepath'.  Remove
+a registered server first, see |mcpviai-register|, and register it again
+after changing the plugins.  The server then runs this ViAI, not the one of
+$PATH or $MCPVIAI_VIM.
+
+Reading this help				*mcpviai-help*
+
+To have this help in ViAI, add these lines to your vimrc file: >
+	if has('viai')
+	  packadd! mcp.viai
+	endif
+<With a plugin manager, vim-plug for instance, add this line instead: >
+	Plug 'viai-editor/mcp.viai'
+<There is no plugin/ directory in mcp.viai, so ViAI runs none of it at
+startup.
 
 ==============================================================================
 4. Tools					*mcpviai-tools*
@@ -108,7 +135,19 @@ argument missing or of the wrong type, an invalid pattern, a tag or a file
 that is not found.
 
 ==============================================================================
-5. Development					*mcpviai-development*
+5. Functions					*mcpviai-functions*
+
+						*mcpviai#Command()*
+mcpviai#Command()
+		Returns the command that starts the server as a |List|: the
+		console program of this ViAI with "--clean", "--stdio-channel",
+		the 'runtimepath' of this ViAI, see |mcpviai-runtimepath|, and
+		"-S" with the script of the server.  Throws an error when this
+		is not ViAI 1.0.0050 or later.  Use it to register the server
+		from ViAI or to start the server from a plugin.
+
+==============================================================================
+6. Development					*mcpviai-development*
 
 The tests are in test/.  They start the server with the ViAI that runs
 them: >

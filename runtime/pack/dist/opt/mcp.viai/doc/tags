@@ -1,11 +1,16 @@
 mcpviai#Command()	mcpviai.txt	/*mcpviai#Command()*
+mcpviai-check	mcpviai.txt	/*mcpviai-check*
 mcpviai-contents	mcpviai.txt	/*mcpviai-contents*
 mcpviai-development	mcpviai.txt	/*mcpviai-development*
+mcpviai-functions	mcpviai.txt	/*mcpviai-functions*
+mcpviai-help	mcpviai.txt	/*mcpviai-help*
 mcpviai-introduction	mcpviai.txt	/*mcpviai-introduction*
+mcpviai-register	mcpviai.txt	/*mcpviai-register*
 mcpviai-requirements	mcpviai.txt	/*mcpviai-requirements*
 mcpviai-runtimepath	mcpviai.txt	/*mcpviai-runtimepath*
 mcpviai-setup	mcpviai.txt	/*mcpviai-setup*
 mcpviai-tools	mcpviai.txt	/*mcpviai-tools*
+mcpviai-usage	mcpviai.txt	/*mcpviai-usage*
 mcpviai-viai_help_read	mcpviai.txt	/*mcpviai-viai_help_read*
 mcpviai-viai_help_search	mcpviai.txt	/*mcpviai-viai_help_search*
 mcpviai-viai_vimscript_check	mcpviai.txt	/*mcpviai-viai_vimscript_check*
