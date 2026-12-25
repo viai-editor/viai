@@ -5392,7 +5392,10 @@ did_set_xhistory(optset_T *args)
 	err = ll_resize_stack(curwin, *arg);
 
     if (err == FAIL)
+    {
+	*arg = args->os_oldval.number;
 	return e_failed_resizing_quickfix_stack;
+    }
 
     return NULL;
 }
