@@ -235,6 +235,13 @@ static linenr_T	  compl_lnum = 0;           // lnum where the completion start
 static colnr_T	  compl_col = 0;	    // column where the text starts
 					    // that is being completed
 static pos_T	  compl_ins_end;	    // just after the inserted text
+#ifdef FEAT_PROP_POPUP
+// Text properties of the completed line, saved when the completed text is
+// deleted and put back when the new text is inserted.
+static string_T	  compl_saved_props[3];	    // lnum - 1, lnum, lnum + 1
+static int	  compl_saved_deleted;	    // number of bytes deleted
+static varnumber_T compl_saved_tick;	    // changedtick after deleting
+#endif
 static colnr_T	  compl_longest_end_col = 0;  // end of 'longest' inserted text
 static string_T	  compl_orig_text = {NULL, 0};  // text as it was before
 					    // completion started
@@ -1211,16 +1218,52 @@ ins_compl_equal_sc(compl_T *match, char_u *str, int len)
     return TRUE;
 }
 
+    void
+ins_compl_clear_saved_props(void)
+{
+#ifdef FEAT_PROP_POPUP
+    for (int i = 0; i < 3; ++i)
+	VIM_CLEAR_STRING(compl_saved_props[i]);
+#endif
+}
+
 /*
  * when len is -1 mean use whole length of p otherwise part of p
  */
     static void
 ins_compl_insert_bytes(char_u *p, int len)
 {
+#ifdef FEAT_PROP_POPUP
+    colnr_T col = curwin->w_cursor.col;
+    bool    restore = compl_saved_props[1].string != NULL
+			&& curbuf->b_has_textprop
+			&& (compl_curr_buf == NULL || curbuf == compl_curr_buf)
+			&& curwin->w_cursor.lnum == compl_lnum
+			&& curwin->w_cursor.coladd == 0
+			&& !(State & REPLACE_FLAG)
+			&& EQUAL_POS(curwin->w_cursor, compl_ins_end)
+			&& compl_saved_tick == CHANGEDTICK(curbuf);
+    int	    len_before = restore ? (int)ml_get_curline_len() : 0;
+#endif
+
     if (len == -1)
 	len = (int)STRLEN(p);
     ins_bytes_len(p, len);
     compl_ins_end = curwin->w_cursor;
+#ifdef FEAT_PROP_POPUP
+    // Put back the text properties that were deleted with the old text.
+    if (restore)
+    {
+	int written = (int)ml_get_curline_len() - len_before;
+
+	if (written > 0 && restore_text_props(compl_lnum, compl_saved_props)
+		&& written != compl_saved_deleted)
+	    adjust_prop_columns(compl_lnum,
+		    col + MIN(written, compl_saved_deleted),
+		    written - compl_saved_deleted, 0);
+    }
+    ins_compl_clear_saved_props();
+#endif
 }
 
 /*
@@ -2438,6 +2481,7 @@ ins_compl_free(void)
 {
     compl_T *match;
 
+    ins_compl_clear_saved_props();
     VIM_CLEAR_STRING(compl_pattern);
     VIM_CLEAR_STRING(compl_leader);
 
@@ -2470,6 +2514,7 @@ ins_compl_free(void)
     void
 ins_compl_clear(void)
 {
+    ins_compl_clear_saved_props();
     compl_cont_status = 0;
     compl_started = FALSE;
     compl_matches = 0;
@@ -5942,13 +5987,15 @@ ins_compl_update_shown_match(void)
     void
 ins_compl_delete(void)
 {
+    int	    was_preinsert = ins_compl_preinsert_effect();
+
     // In insert mode: Delete the typed part.
     // In replace mode: Put the old characters back, if any.
     int col = compl_col + (compl_status_adding() ? compl_length : 0);
     string_T	remaining = {NULL, 0};
     int	    orig_col;
 
-    if (ins_compl_preinsert_effect())
+    if (was_preinsert)
     {
 	col += (int)ins_compl_leader_len();
 	curwin->w_cursor = compl_ins_end;
@@ -5985,14 +6032,36 @@ ins_compl_delete(void)
 
     if ((int)curwin->w_cursor.col > col)
     {
+#ifdef FEAT_PROP_POPUP
+	int len_before;
+
+	ins_compl_clear_saved_props();
+#endif
 	if (stop_arrow() == FAIL)
 	{
 	    if (remaining.string)
 		vim_free(remaining.string);
 	    return;
 	}
+#ifdef FEAT_PROP_POPUP
+	len_before = (int)ml_get_curline_len();
+	if (!was_preinsert
+		&& (compl_curr_buf == NULL || curbuf == compl_curr_buf)
+		&& curwin->w_cursor.lnum == compl_lnum
+		&& curwin->w_cursor.coladd == 0 && !(State & REPLACE_FLAG))
+	    save_text_props(compl_lnum, compl_saved_props);
+#endif
 	backspace_until_column(col);
 	compl_ins_end = curwin->w_cursor;
+#ifdef FEAT_PROP_POPUP
+	if (compl_saved_props[1].string != NULL)
+	{
+	    compl_saved_deleted = len_before - (int)ml_get_curline_len();
+	    compl_saved_tick = CHANGEDTICK(curbuf);
+	    if (compl_saved_deleted <= 0)
+		ins_compl_clear_saved_props();
+	}
+#endif
     }
 
     if (remaining.string != NULL)
@@ -7775,6 +7844,7 @@ quote_meta(char_u *dest, char_u *src, int len)
 free_insexpand_stuff(void)
 {
     VIM_CLEAR_STRING(compl_orig_text);
+    ins_compl_clear_saved_props();
 # ifdef FEAT_EVAL
     free_callback(&cfu_cb);
     free_callback(&ofu_cb);
