@@ -80,8 +80,6 @@ runs:
         echo '::group::Install packages'
         # This is added by default, and it is often broken, but we don't need anything from it
         sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
-        # The upgrade of php-fpm fails to restart it, and PHP is not needed.
-        sudo apt-get purge -y $(dpkg-query -W -f='${db:Status-Status} ${Package}\n' 'php*' | awk '$1 == "installed" { print $2 }')
         PKGS=( \
           gettext \
           x11-utils \
