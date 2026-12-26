@@ -1,4 +1,4 @@
-*viai.txt*	For ViAI version 1.0.  Last change: 2026 Dec 06
+*viai.txt*	For ViAI version 1.0.  Last change: 2026 Dec 26
 
 
 		  VIAI REFERENCE MANUAL
@@ -29,15 +29,16 @@ where it mentions Vim.
 ==============================================================================
 1. Development policy				*viai-policy*
 
-- ViAI comes with these plugins and keeps them working well:
+- ViAI is Vim for people who write Vim9 script.  It is the only editor that
+  can show the errors that Vim gives when sourcing a Vim9 script as
+  diagnostics, without running the script, see |:source-dryrun|.
+- ViAI comes with these plugins, which use this to mark the errors while you
+  edit, and keeps them working well:
 	lsp.vim		an LSP client
 			https://github.com/h-east/lsp.vim
 	vim9ls		a language server for Vim9 script
 			https://github.com/h-east/vim9ls
   They are optional packages, see |package-lsp.vim|.
-- ViAI is the only editor that can show the errors that Vim gives when
-  sourcing a Vim9 script as diagnostics, without running the script, see
-  |:source-dryrun|.
 - Your Vim configuration and plugins work in ViAI as they are, see
   |viai-config|, except for those that use a language interface other than
   Python 3, see |viai-interfaces|.
