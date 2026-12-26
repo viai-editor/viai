@@ -3041,6 +3041,12 @@ set_one_cmd_context(
 	xp->xp_pattern = arg + 2;
 	return NULL;
     }
+#ifdef FEAT_EVAL
+    // ":source ++dryrun" can be followed by a file name.
+    if (ea.cmdidx == CMD_source && !forceit
+					 && STRNCMP(arg, "++dryrun ", 9) == 0)
+	arg = skipwhite(arg + 9);
+#endif
 
     if (ea.cmdidx == CMD_write || ea.cmdidx == CMD_update)
     {
@@ -3440,6 +3446,10 @@ get_sourceopt_name(expand_T *xp UNUSED, int idx)
 {
     if (idx == 0)
 	return (char_u *)"clear";
+#ifdef FEAT_EVAL
+    if (idx == 1)
+	return (char_u *)"dryrun";
+#endif
     return NULL;
 }
 

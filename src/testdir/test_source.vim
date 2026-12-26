@@ -1267,6 +1267,24 @@ func Test_source_dryrun_dot_continuation()
         \ sort(keys(getscriptinfo({'sid': sid})[0].variables)))
 endfunc
 
+func Test_source_dryrun_complete()
+  call assert_equal(['clear', 'dryrun'],
+        \ getcompletion('source ++', 'cmdline'))
+  call assert_equal(['dryrun'], getcompletion('%source ++d', 'cmdline'))
+  call feedkeys(":source ++d\<Tab>\<C-B>\"\<CR>", 'xt')
+  call assert_equal('"source ++dryrun', @:)
+  call assert_equal([], getcompletion('source! ++d', 'cmdline'))
+
+  " file names are completed after "++dryrun"
+  call writefile([], 'Xdryrun_complete.vim', 'D')
+  call assert_equal(['Xdryrun_complete.vim'],
+        \ getcompletion('source ++dryrun Xdryrun_c', 'cmdline'))
+  call assert_equal(getcompletion('source ', 'cmdline'),
+        \ getcompletion('source ++dryrun ', 'cmdline'))
+  call assert_equal([],
+        \ getcompletion('source! ++dryrun Xdryrun_c', 'cmdline'))
+endfunc
+
 " Test that a SourceCmd autocommand is used for sourcing a buffer.
 func Test_source_buffer_SourceCmd()
   new
