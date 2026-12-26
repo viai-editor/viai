@@ -12,14 +12,44 @@ for errors before the script runs.
 
 ## What is ViAI?
 
-ViAI is a text editor that **comes with** these plugins and keeps them
-working well:
+ViAI is Vim for people who write Vim9 script.  It is the only editor that can
+show the errors that Vim gives when sourcing a Vim9 script as diagnostics,
+without running the script.
+
+This script has two mistakes:
+
+```vim
+vim9script
+
+def Greet(name: string): string
+  return 'Hello, ' .. nme
+enddef
+
+def Twice(count: number): number
+  return count .. 'x'
+enddef
+
+echo 'loaded'
+```
+
+`:source hello.vim` only shows "loaded": the mistakes stay hidden until the
+functions are called.  In ViAI `:source ++dryrun hello.vim` finds both,
+without executing the `echo` (output shortened):
+
+```
+function <SNR>10_Greet:
+line    1:
+E1001: Variable not found: nme
+function <SNR>10_Twice:
+line    1:
+E1012: Type mismatch; expected number but got string
+```
+
+ViAI **comes with** these plugins, which use this to mark the errors while you
+edit, and keeps them working well:
   * [lsp.vim](https://github.com/h-east/lsp.vim): an LSP client
   * [vim9ls](https://github.com/h-east/vim9ls): a language server for Vim9
     script
-
-ViAI is the only editor that can show the errors that Vim gives when sourcing
-a Vim9 script as diagnostics, without running the script.
 
 Your Vim configuration and plugins work in ViAI as they are, except for those
 that use a language interface other than Python 3.
@@ -28,11 +58,60 @@ The name stands for "Vim Advanced Integrated".  It happens to be the same
 words as the "AI synthesis" (Advanced Integrated) of the KORG M1 synthesizer,
 released in 1988, the year in which Bram Moolenaar started writing Vim.
 
+## Getting ViAI
+
+* MS-Windows: download the installer from the
+  [releases](https://github.com/viai-editor/viai-win32-installer/releases).
+* Unix: build it from the source, see
+  [Building and installing](#building-and-installing).
+
+ViAI can be installed next to Vim.
+
+To check your Vim scripts while you edit them, add these lines to your vimrc
+file:
+
+```vim
+if has('viai')
+  packadd! lsp.vim
+  packadd! vim9ls
+  let g:lsp_server_list = [#{filetypes: ['vim'], name: 'vim9ls',
+        \ cmd: function('vim9ls#Command')}]
+endif
+```
+
+## Differences from Vim
+
+ViAI has these features that Vim does not have:
+
+* `:source ++dryrun`: check a script for errors without running it, see
+  `:help :source-dryrun`.
+* The lsp.vim and vim9ls packages, see `:help package-lsp.vim`.
+* The [mcp.viai](https://github.com/viai-editor/mcp.viai) package: a server of
+  the Model Context Protocol, which gives an AI tool the ViAI help and a check
+  of Vim scripts, see `:help package-mcp.viai`.
+* The "mcp" channel mode, see `:help model-context-protocol`.
+
+These things work differently:
+
+* The programs are named `viai`, `gviai`, `viaidiff`, etc., and the runtime
+  files are installed in their own directory.  `ex`, `view`, `xxd` and
+  `vimtutor` are not installed.
+* ViAI has its own version number, starting at 1.0.  `v:version` and
+  `has('patch-...')` still report the Vim version.  Use `has('viai')` to check
+  for ViAI.
+* ViAI uses your Vim configuration, unless its own configuration exists:
+  `~/.viairc`, `~/.viai/` or `$XDG_CONFIG_HOME/viai/` (`$HOME/_viairc` or
+  `$HOME/viaifiles/` on MS-Windows).
+* The viminfo file is `~/.viaiinfo`.  The first time, the history and marks
+  of `~/.viminfo` are taken over.
+* Python 3 is the only language interface.
+
+See `:help viai` ([`runtime/doc/viai.txt`](./runtime/doc/viai.txt)) for all
+the differences.
+
 ## Development policy
 
-* The two plugins above are optional packages, see `:help package-lsp.vim`.\
-  So is [mcp.viai](https://github.com/viai-editor/mcp.viai), a server of the
-  Model Context Protocol, see `:help package-mcp.viai`.
+* The plugins that come with ViAI are optional packages.
 * ViAI adds features of its own, while keeping compatibility with Vim as far
   as possible.
 * The patches of Vim are imported into ViAI as a rule.  The ones that are
@@ -58,23 +137,6 @@ written.
   Vim fixes it later, ViAI takes the fix of Vim.
 * A bug that occurs only in Vim: please open an issue in the Vim repository
   to report it.
-
-## Differences from Vim
-
-* The programs are named `viai`, `gviai`, `viaidiff`, etc., and the runtime
-  files are installed in their own directory, so that ViAI can be installed
-  next to Vim.  `ex`, `view`, `xxd` and `vimtutor` are not installed.
-* ViAI has its own version number, starting at 1.0.  `v:version` and
-  `has('patch-...')` still report the Vim version.  Use `has('viai')` to check
-  for ViAI.
-* ViAI uses your Vim configuration, unless its own configuration exists:
-  `~/.viairc`, `~/.viai/` or `$XDG_CONFIG_HOME/viai/` (`$HOME/_viairc` or
-  `$HOME/viaifiles/` on MS-Windows).
-* The viminfo file is `~/.viaiinfo`.  The first time, the history and marks
-  of `~/.viminfo` are taken over.
-
-See `:help viai` ([`runtime/doc/viai.txt`](./runtime/doc/viai.txt)) for all
-the differences.
 
 ## Building and installing
 
