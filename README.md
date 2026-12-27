@@ -16,33 +16,31 @@ ViAI is Vim for people who write Vim9 script.  It is the only editor that can
 show the errors that Vim gives when sourcing a Vim9 script as diagnostics,
 without running the script.
 
-This script has two mistakes:
+This script deletes files and has a mistake in `Report()`:
 
 ```vim
 vim9script
 
-def Greet(name: string): string
-  return 'Hello, ' .. nme
+def Report(count: number): string
+  return 'Deleted files: ' .. cuont
 enddef
 
-def Twice(count: number): number
-  return count .. 'x'
-enddef
-
-echo 'loaded'
+const files = glob('cache/*', true, true)
+for file in files
+  delete(file)
+endfor
+echo Report(len(files))
 ```
 
-`:source hello.vim` only shows "loaded": the mistakes stay hidden until the
-functions are called.  In ViAI `:source ++dryrun hello.vim` finds both,
-without executing the `echo` (output shortened):
+`:source clean.vim` shows the mistake after the files are gone.  With
+`:defcompile` before the loop it is found in time, but once it is corrected
+the files are deleted.  In ViAI `:source ++dryrun clean.vim` finds it without
+deleting any file (output shortened):
 
 ```
-function <SNR>10_Greet:
+function <SNR>10_Report:
 line    1:
-E1001: Variable not found: nme
-function <SNR>10_Twice:
-line    1:
-E1012: Type mismatch; expected number but got string
+E1001: Variable not found: cuont
 ```
 
 ViAI **comes with** these plugins, which use this to mark the errors while you
