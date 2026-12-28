@@ -1755,7 +1755,9 @@ validate_opt_idx(
     // Disallow changing some options from modelines.
     if (opt_flags & OPT_MODELINE)
     {
-	if (flags & (P_SECURE | P_NO_ML))
+	// Never allow setting a key code (t_xx or <key>), it changes how typed
+	// characters and responses from the terminal are interpreted.
+	if (opt_idx < 0 || (flags & (P_SECURE | P_NO_ML)))
 	{
 	    *errmsg = e_not_allowed_in_modeline;
 	    return FAIL;
@@ -1801,7 +1803,7 @@ validate_opt_idx(
 
 #ifdef HAVE_SANDBOX
     // Disallow changing some options in the sandbox
-    if (sandbox != 0 && (flags & P_SECURE))
+    if (sandbox != 0 && (opt_idx < 0 || (flags & P_SECURE)))
     {
 	*errmsg = e_not_allowed_in_sandbox;
 	return FAIL;
