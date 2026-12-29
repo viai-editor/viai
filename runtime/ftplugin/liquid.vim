@@ -26,6 +26,9 @@ if !exists('b:liquid_subtype')
   endif
 endif
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists('b:browsefilter')
+
 if exists('b:liquid_subtype') && b:liquid_subtype != ''
   exe 'runtime! ftplugin/'.b:liquid_subtype.'.vim ftplugin/'.b:liquid_subtype.'_*.vim ftplugin/'.b:liquid_subtype.'/*.vim'
 else
@@ -38,19 +41,14 @@ if exists('b:undo_ftplugin')
 else
   let b:undo_ftplugin = ''
 endif
-if exists('b:browsefilter')
-  let b:browsefilter = "\n".b:browsefilter
-else
-  let b:browsefilter = ''
-endif
 if exists('b:match_words')
   let b:match_words .= ','
 elseif exists('loaded_matchit')
   let b:match_words = ''
 endif
 
-if has('gui_win32')
-  let b:browsefilter="Liquid Files (*.liquid)\t*.liquid" . b:browsefilter
+if (has('gui_win32') || has('gui_gtk')) && !s:has_browsefilter
+  let b:browsefilter="Liquid Files (*.liquid)\t*.liquid\n" . get(b:, 'browsefilter', '')
 endif
 
 if exists('loaded_matchit')

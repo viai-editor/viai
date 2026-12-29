@@ -21,6 +21,9 @@ else
 endif
 let s:match_words = ""
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 runtime! ftplugin/html.vim ftplugin/html_*.vim ftplugin/html/*.vim
 unlet! b:did_ftplugin
 set matchpairs-=<:>
@@ -30,7 +33,7 @@ if exists("b:undo_ftplugin")
   let s:undo_ftplugin = b:undo_ftplugin
   unlet b:undo_ftplugin
 endif
-if exists("b:browsefilter")
+if exists("b:browsefilter") && !s:has_browsefilter
   let s:browsefilter = b:browsefilter
   unlet b:browsefilter
 endif
@@ -56,7 +59,7 @@ if exists("b:match_words")
 endif
 
 " Change the browse dialog on Win32 and GTK to show mainly Haml-related files
-if has("gui_win32") || has("gui_gtk")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
   let b:browsefilter="Haml Files (*.haml)\t*.haml\nSass Files (*.sass)\t*.sass\n" . s:browsefilter
 endif
 

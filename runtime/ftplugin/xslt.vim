@@ -8,11 +8,14 @@ if exists("b:did_ftplugin")
   finish
 endif
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 runtime! ftplugin/xml.vim ftplugin/xml_*.vim ftplugin/xml/*.vim
 
 let b:did_ftplugin = 1
 
 " Change the :browse e filter to primarily show xsd-related files.
-if (has("gui_win32") || has("gui_gtk")) && exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && exists("b:browsefilter") && !s:has_browsefilter
   let b:browsefilter = "XSLT Files (*.xsl, *.xslt)\t*.xsl;*.xslt\n" . b:browsefilter
 endif

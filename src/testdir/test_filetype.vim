@@ -3617,20 +3617,27 @@ func Test_browsefilter_included_ftplugin()
         \ config: 'Configure Scripts (configure.*, config.*)',
         \ eruby: 'eRuby Files (*.erb, *.rhtml)',
         \ expect: 'Expect Command Files (*.exp)',
+        \ haml: 'Haml Files (*.haml)',
         \ jsp: 'JSP Files (*.jsp)',
         \ kwt: 'Kimwitu/Kimwitu++ Files (*.k)',
+        \ liquid: 'Liquid Files (*.liquid)',
         \ pyrex: 'Pyrex files (*.pyx, *.pxd)',
         \ rmd: 'R Source Files (*.R, *.Rnw, *.Rd, *.Rmd, *.Rrst, *.qmd)',
         \ sgml: 'SGML Files (*.sgml,*.sgm)',
+        \ stylus: 'Stylus Files (*.styl)',
         \ svg: 'SVG Files (*.svg)',
         \ xhtml: 'XHTML files (*.xhtml, *.xhtm)',
         \ xsd: 'XSD Files (*.xsd)',
+        \ xslt: 'XSLT Files (*.xsl, *.xslt)',
         \ })
     new
     exe 'setfiletype' ft
     let labels = b:browsefilter->split("\n")->map({_, v -> split(v, "\t")[0]})
     call assert_equal(label, labels[0], ft)
     call assert_equal(len(labels) - 1, match(labels, '^All Files'), ft)
+    call assert_match("\nAll Files ([^\n]*)\t\\*\n$", b:browsefilter, ft)
+    set filetype=
+    call assert_false(exists('b:browsefilter'), ft)
     bwipe!
 
     " A value that was set before is kept.
