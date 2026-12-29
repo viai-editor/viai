@@ -1,4 +1,4 @@
-*cmdline.txt*	For ViAI version 1.0.  Last change: 2026 Nov 15
+*cmdline.txt*	For ViAI version 1.0.  Last change: 2026 Dec 15
 
 
 		  VIAI REFERENCE MANUAL
@@ -634,7 +634,6 @@ followed by another Vim command:
     :command
     :cscope
     :debug
-    :eval
     :folddoopen
     :folddoclosed
     :function
