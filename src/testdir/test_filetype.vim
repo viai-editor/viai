@@ -3606,6 +3606,46 @@ func Test_app_file()
   filetype off
 endfunc
 
+func Test_browsefilter_included_ftplugin()
+  CheckAnyOf Feature:gui_win32 Feature:gui_gtk
+  filetype plugin on
+  let g:rmd_include_html = 1
+
+  for [ft, label] in items(#{
+        \ ant: 'Build Files (build.xml)',
+        \ aspvbs: 'ASP Files (*.asp)',
+        \ config: 'Configure Scripts (configure.*, config.*)',
+        \ eruby: 'eRuby Files (*.erb, *.rhtml)',
+        \ expect: 'Expect Command Files (*.exp)',
+        \ jsp: 'JSP Files (*.jsp)',
+        \ kwt: 'Kimwitu/Kimwitu++ Files (*.k)',
+        \ pyrex: 'Pyrex files (*.pyx, *.pxd)',
+        \ rmd: 'R Source Files (*.R, *.Rnw, *.Rd, *.Rmd, *.Rrst, *.qmd)',
+        \ sgml: 'SGML Files (*.sgml,*.sgm)',
+        \ svg: 'SVG Files (*.svg)',
+        \ xhtml: 'XHTML files (*.xhtml, *.xhtm)',
+        \ xsd: 'XSD Files (*.xsd)',
+        \ })
+    new
+    exe 'setfiletype' ft
+    let labels = b:browsefilter->split("\n")->map({_, v -> split(v, "\t")[0]})
+    call assert_equal(label, labels[0], ft)
+    call assert_equal(len(labels) - 1, match(labels, '^All Files'), ft)
+    bwipe!
+
+    " A value that was set before is kept.
+    new
+    let b:browsefilter = "My Files\t*.my\n"
+    exe 'setfiletype' ft
+    call assert_equal("My Files\t*.my\n", b:browsefilter, ft)
+    bwipe!
+  endfor
+
+  unlet g:rmd_include_html
+  set errorformat&
+  filetype plugin off
+endfunc
+
 func Test_cucumber_code_injection()
   CheckFeature ruby
   filetype plugin on

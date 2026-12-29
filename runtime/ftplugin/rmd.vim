@@ -13,6 +13,9 @@ if exists("b:did_ftplugin")
   finish
 endif
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 if exists('g:rmd_include_html') && g:rmd_include_html
   runtime! ftplugin/html.vim ftplugin/html_*.vim ftplugin/html/*.vim
 endif
@@ -66,7 +69,7 @@ runtime ftplugin/pandoc.vim
 " Don't load another plugin for this buffer
 let b:did_ftplugin = 1
 
-if (has("gui_win32") || has("gui_gtk")) && !exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
   let b:browsefilter = "R Source Files (*.R, *.Rnw, *.Rd, *.Rmd, *.Rrst, *.qmd)\t*.R;*.Rnw;*.Rd;*.Rmd;*.Rrst;*.qmd\n"
   if has("win32")
     let b:browsefilter .= "All Files (*.*)\t*\n"

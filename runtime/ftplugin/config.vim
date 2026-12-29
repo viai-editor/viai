@@ -24,6 +24,9 @@ else
 endif
 let s:match_words = ""
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 runtime! ftplugin/sh.vim ftplugin/sh_*.vim ftplugin/sh/*.vim
 let b:did_ftplugin = 1
 
@@ -36,7 +39,7 @@ if exists("b:browsefilter")
 endif
 
 " Change the :browse e filter to primarily show configure-related files.
-if (has("gui_win32") || has("gui_gtk")) && !exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
     let  b:browsefilter="Configure Scripts (configure.*, config.*)\tconfigure*;config.*\n" .
 		\	s:browsefilter
 endif

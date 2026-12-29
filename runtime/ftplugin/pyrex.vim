@@ -12,10 +12,13 @@ endif
 let s:keepcpo= &cpo
 set cpo&vim
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 " Behaves just like Python
 runtime! ftplugin/python.vim ftplugin/python_*.vim ftplugin/python/*.vim
 
-if (has("gui_win32") || has("gui_gtk")) && !exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
     let  b:browsefilter = "Pyrex files (*.pyx, *.pxd)\t*.pyx;*.pxd\n" .
 			\ "Python Files (*.py)\t*.py\n" .
 			\ "C Source Files (*.c)\t*.c\n" .

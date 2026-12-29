@@ -24,6 +24,9 @@ else
 endif
 let s:match_words = ""
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 runtime! ftplugin/html.vim ftplugin/html_*.vim ftplugin/html/*.vim
 let b:did_ftplugin = 1
 
@@ -56,7 +59,7 @@ if exists("loaded_matchit")
 endif
 
 " Change the :browse e filter to primarily show ASP-related files.
-if (has("gui_win32") || has("gui_gtk")) && !exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
     let  b:browsefilter="ASP Files (*.asp)\t*.asp\n" . s:browsefilter
 endif
 

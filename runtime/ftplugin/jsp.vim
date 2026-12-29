@@ -25,6 +25,9 @@ else
 endif
 let s:match_words = ""
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 runtime! ftplugin/html.vim ftplugin/html_*.vim ftplugin/html/*.vim
 unlet b:did_ftplugin
 
@@ -33,7 +36,7 @@ if exists("b:undo_ftplugin")
     let s:undo_ftplugin = b:undo_ftplugin
     unlet b:undo_ftplugin
 endif
-if exists("b:browsefilter")
+if exists("b:browsefilter") && !s:has_browsefilter
     let s:browsefilter = b:browsefilter
     unlet b:browsefilter
 endif
@@ -50,7 +53,7 @@ if exists("b:undo_ftplugin")
     let s:undo_ftplugin = b:undo_ftplugin . " | " . s:undo_ftplugin
 endif
 if exists ("b:browsefilter")
-    let s:browsefilter = b:browsefilter . s:browsefilter
+    let s:browsefilter = substitute(b:browsefilter,'\cAll Files (.*)\t\*\n','','') . s:browsefilter
 endif
 if exists("b:match_words")
     let s:match_words = b:match_words . ',' . s:match_words
@@ -62,7 +65,7 @@ if exists("loaded_matchit")
 endif
 
 " Change the :browse e filter to primarily show JSP-related files.
-if (has("gui_win32") || has("gui_gtk")) && !exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
     let  b:browsefilter="JSP Files (*.jsp)\t*.jsp\n" . s:browsefilter
 endif
 

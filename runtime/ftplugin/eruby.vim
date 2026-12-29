@@ -51,6 +51,9 @@ elseif !exists("b:eruby_subtype")
   endif
 endif
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 if exists("b:eruby_subtype") && b:eruby_subtype != '' && b:eruby_subtype !=? 'eruby'
   exe "runtime! ftplugin/".b:eruby_subtype.".vim ftplugin/".b:eruby_subtype."_*.vim ftplugin/".b:eruby_subtype."/*.vim"
 else
@@ -63,7 +66,7 @@ if exists("b:undo_ftplugin")
   let s:undo_ftplugin = b:undo_ftplugin
   unlet b:undo_ftplugin
 endif
-if exists("b:browsefilter")
+if exists("b:browsefilter") && !s:has_browsefilter
   let s:browsefilter = b:browsefilter
   unlet b:browsefilter
 endif
@@ -99,7 +102,7 @@ if !empty(s:undo_ftplugin)
   let b:undo_ftplugin .= '|' . s:undo_ftplugin
 endif
 if exists ("b:browsefilter")
-  let s:browsefilter = substitute(b:browsefilter,'\cAll Files (\*\.\*)\t\*\.\*\n','','') . s:browsefilter
+  let s:browsefilter = substitute(b:browsefilter,'\cAll Files (.*)\t\*\n','','') . s:browsefilter
 endif
 if exists("b:match_words")
   let s:match_words = b:match_words . ',' . s:match_words
@@ -115,7 +118,7 @@ exe 'cmap <buffer><script><expr> <Plug><ctag> ErubyAtCursor() ? ' . maparg('<Plu
 unlet s:cfilemap s:ctagmap s:include s:path s:suffixesadd
 
 " Change the browse dialog on Win32 and GTK to show mainly eRuby-related files
-if (has("gui_win32") || has("gui_gtk")) && !exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
   let b:browsefilter="eRuby Files (*.erb, *.rhtml)\t*.erb;*.rhtml\n" . s:browsefilter
 endif
 

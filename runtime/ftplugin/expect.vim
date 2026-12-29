@@ -7,13 +7,16 @@ if exists("b:did_ftplugin")
   finish
 endif
 
+" The included ftplugins may set b:browsefilter.
+let s:has_browsefilter = exists("b:browsefilter")
+
 " Syntax is similar to Tcl
 runtime! ftplugin/tcl.vim
 
 let s:cpo_save = &cpo
 set cpo&vim
 
-if (has("gui_win32") || has("gui_gtk")) && !exists("b:browsefilter")
+if (has("gui_win32") || has("gui_gtk")) && !s:has_browsefilter
   let b:browsefilter = "Expect Command Files (*.exp)\t*.exp\n"
   if has("win32")
     let b:browsefilter ..= "All Files (*.*)\t*\n"
