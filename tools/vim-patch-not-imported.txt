@@ -31,3 +31,4 @@ vim-patch:1725a6b: runtime(doc): help for "lsp" and "dap" channel modes lacks li
 vim-patch:9.2.1560: GTK4: XIM is not enabled since 9.2.1500 -- N/A #611
 vim-patch:22d6a88: SECURITY.md: Update the github security policy -- N/A #684
 vim-patch:9.2.1618: tests: test_plugin_netrw fails -- N/A #684
+vim-patch:9.2.1639: completion: multi-line match highlighted one cell too far -- N/A #709
