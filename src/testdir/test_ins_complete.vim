@@ -4491,6 +4491,22 @@ func Test_completeopt_preinsert_multiline()
   unlet g:state
 endfunc
 
+" Reading past the end of the line is only detected with valgrind or ASan.
+func Test_completeopt_preinsert_line_shortened()
+  func Omni(findstart, base)
+    return a:findstart ? 0 : ['foobar']
+  endfunc
+  new
+  setlocal omnifunc=Omni completeopt=preinsert,menuone
+  inoremap <buffer> <F5> <Cmd>call setline(1, 'fo') <Bar>
+        \ let g:text = complete_info(['preinserted_text']).preinserted_text<CR>
+  call feedkeys("if\<C-X>\<C-O>\<F5>\<Esc>", 'tx')
+  call assert_equal('o', g:text)
+  bwipe!
+  delfunc Omni
+  unlet g:text
+endfunc
+
 func Test_autocomplete_completeopt_preinsert()
   func Omni_test(findstart, base)
     if a:findstart

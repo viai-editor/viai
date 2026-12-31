@@ -4367,9 +4367,10 @@ ins_compl_get_preinserted_text(garray_T *gap)
 									++lnum)
     {
 	int	nl = lnum > curwin->w_cursor.lnum;
-	colnr_T	start = nl ? 0 : curwin->w_cursor.col;
-	colnr_T	end = lnum == compl_ins_end.lnum ? compl_ins_end.col
-							   : ml_get_len(lnum);
+	colnr_T	line_len = ml_get_len(lnum);
+	colnr_T	start = nl ? 0 : MIN(curwin->w_cursor.col, line_len);
+	colnr_T	end = lnum == compl_ins_end.lnum
+				? MIN(compl_ins_end.col, line_len) : line_len;
 	int	len = end > start ? end - start : 0;
 
 	if (ga_grow(gap, nl + len) == FAIL)
