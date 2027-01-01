@@ -131,17 +131,22 @@ help window, which is the better place to read it.  The help goes out as it
 stands, not turned into Markdown.
 
 Completion ~
-Builtin functions, plus the functions, variables, classes and other names the
-script defines.  After "&" and in a ":set" command: options.  At the start of
-a statement: Ex commands as well.  "v:" variables after "v:".  After "g:",
-"s:", "b:", "w:" or "t:": the variables of that scope the document uses.
+Builtin functions, plus the functions, variables, classes and other names of
+the script that are in scope at the cursor.  Where a type goes: only types,
+those of Vim and those of the script.  Where a name is given, after "var",
+"for" or "def" or as a parameter: nothing.  After "&" and in a ":set"
+command: options.  At the start of a statement: Ex commands as well.  "v:"
+variables after "v:".  After "g:", "s:", "b:", "w:" or "t:": the names of that
+scope the script defines or uses.
 After a ".": the exported names of the imported script when the name before
-it is the alias of an import, the members of a class or an enum when it is
-their name, of the class a variable is declared with or made with
-"Class.new()", of the class around "this", and the functions defined as
-"function s:obj.Method()" after "s:obj."; "." brings the menu on there and
-gives nothing elsewhere.  After "foo#bar#": the functions of
-autoload/foo/bar.vim and the files below it as "foo#bar#name#".
+it is the alias of an import, the static members and constructors of a class
+or the values of an enum when it is their name, the object members, those of
+the classes it extends as well, when it is "this" or a variable declared with
+a class or made with "Class.new()", and the functions defined as "function
+s:obj.Method()" after "s:obj."; the class may be one of an imported script.
+"." brings the menu on there and gives nothing elsewhere.  After "foo#bar#":
+the functions of autoload/foo/bar.vim and the files below it as
+"foo#bar#name#".
 After "->": the builtin functions that can be called as a |method|, the
 functions of the script that take an argument, and the Funcref variables of
 the script; ">" brings the menu on there and gives nothing elsewhere.  A
@@ -178,12 +183,12 @@ nested the way they are written.  Legacy "function" and Vim9 "def" both count.
 
 Workspace symbols ~
 The same names, searched by the text the client asks with, without regard to
-case.  Looked in are the open documents, the scripts of the plugin each open
-document belongs to, and the autoload and plugin files on 'runtimepath' of the
-Vim the server runs in.  A name inside a class or an enum comes with the name
-around it.  The search answers with at most 256 names; an empty search text
-with the names of the open documents alone, since every script on
-'runtimepath' would be read for it.
+case.  Looked in are, in this order, the open documents, the scripts of the
+plugin each open document belongs to, and the autoload and plugin files on
+'runtimepath' of the Vim the server runs in.  A name inside a class or an enum
+comes with the name around it.  The search answers with at most 256 names; an
+empty search text with the names of the open documents alone, since every
+script on 'runtimepath' would be read for it.
 
 Folding ranges ~
 A range for each function, class, interface, enum, augroup and user command,
@@ -246,10 +251,14 @@ For the names the script defines: functions, variables and parameters, classes
 and their members, enum values, imports and user commands.  A name is looked
 up from where it is used: the innermost function that declares it wins, so a
 local hides a script variable of the same name.  A member counts only after a
-".", and a function named in a string ("function('Name')") counts as a use; a
-variable named in a string does not.  On the line that declares a name, with
-a type after it or not, a member as well, the name itself is found, so all of
-these work from there too.
+".", a static one also by its name alone in its class, and is that of the
+class, interface or enum the name before the "." stands for or is declared
+with, or of one it extends.  When that is not known, as after "GetBox().",
+definition goes to the member if just one class of the script has it.  A
+function named in a string ("function('Name')") counts as a use; a variable
+named in a string does not.  On the line that declares a name, with a type
+after it or not, a member as well, the name itself is found, so all of these
+work from there too.
 Under Vim9 rules "s:Name" and "Name" are the same script-local name; in legacy
 script they are two different functions.
 Definition also follows an import: "alias.Name" goes to the exported name in
@@ -269,6 +278,12 @@ Rename changes the name proper and leaves a "s:" or "<SID>", or the "foo#bar#"
 of an autoload name, in place.  A name that is not defined in the document
 and not shared by the script that defines it, a builtin for one, cannot be
 renamed.
+References and rename take a member together with the same member of the
+types its own extends or implements, and of those that extend or implement
+it, also in the other scripts.  A use where it is not known what the name
+before the "." stands for counts when no other type the script defines or
+imports has a member of that name.  Otherwise references leave it out, and
+rename changes nothing and gives the line in an error.
 Under Vim9 rules a variable declared inside a block, an "if", "while", "for"
 or "try" with each of its branches, is seen from its declaration to the end
 of that block, so two blocks may declare the same name and are told apart.
@@ -308,12 +323,13 @@ show as "{argN}", nor one of a builtin named after its type, "{string}" of
 strlen().
 
 Code actions ~
-A quick fix for a diagnostic the client sends along with the request, one of
-the parser or one Vim reported: ":let" under Vim9 rules becomes "var" when it
-declares the variable and goes when the variable is there already or has a
-scope; the end a block lacks, "endif" for one, is put in where the
-indentation of the block stops; an end without a start is removed; a
-parameter that is not used is named "_".
+For a diagnostic the client sends along with the request, one of the parser or
+one Vim reported: ":let" under Vim9 rules becomes "var" when it declares the
+variable and goes when the variable is there already or has a scope; the end a
+block lacks, "endif" for one, is put in where the indentation of the block
+stops; an end without a start is removed; a parameter that is not used gets a
+"_" in front of its name, unless the new name is in use or the parameter is a
+funcref, whose name must start with a capital.
 
 Diagnostics ~
 Reported when a document is opened and after its changes pause, or, to a
@@ -344,8 +360,9 @@ save:
   again after it is declared, as a hint with the "unnecessary" tag, which an
   editor may show faded.  An assignment counts as a use, and so does the name
   in an expression of an interpolated string or of a heredoc that evaluates.
-  "_" is left alone, and so are a variable of the script, which another
-  script may use, and what a legacy "function" declares.
+  "_" is left alone, and so are a parameter whose name starts with "_", a
+  variable of the script, which another script may use, and what a legacy
+  "function" declares.
 The reading is line by line and does not run the script.
 
 						*vim9ls-checker*
@@ -369,7 +386,9 @@ sends the diagnostics once the checker has answered.  What Vim reports is
 added, each on the line it is about: a type mismatch, a name that is not
 found, an argument too many.  A script it imports is read again once it has
 changed: at once when it was saved or the client reports the change, otherwise
-at a check two seconds or more after the last look.
+at a check two seconds or more after the last look.  The open documents that
+have the name of a script in them are checked again when it is saved or
+closed.
 Vim does not read the keys of a mapping, an abbreviation or a menu.  In a
 |vim9script| file the checker looks up a call there with |getinfo()| where
 the keys find it when typed, and reports a function that is not found and a

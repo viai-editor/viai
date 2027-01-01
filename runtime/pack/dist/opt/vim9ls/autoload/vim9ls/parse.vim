@@ -381,7 +381,7 @@ enddef
 # Where the parameters in "text" end: the ")" that brings the depth of
 # parentheses, "depth" at the start, to zero.  Returns that index and the
 # depth at the end of "text" when there is no such ")".
-def HeaderEnd(text: string, depth: number): list<number>
+export def HeaderEnd(text: string, depth: number): list<number>
   var d = depth
   var byte = 0
   # Indexing a string is by character and counts from its start every time,
@@ -518,12 +518,14 @@ def Statement(st: dict<any>, lnum: number, text: string, col: number,
   var cmd = first_cmd
   var arg_text = ArgText(rest, 0, word)
 
-  # Kept for the "def" below, which an "abstract" leaves without a body.
+  # An "abstract" method has no body.
   var abstract = false
+  var static = false
   # Whether the statement is read the Vim9 way; "legacy" and "vim9cmd" switch.
   var is_vim9 = InVim9(st)
   while MODIFIERS->has_key(cmd)
     abstract = abstract || cmd == 'abstract'
+    static = static || cmd == 'static'
     if cmd == 'legacy' || cmd == 'vim9cmd'
       is_vim9 = cmd == 'vim9cmd'
     endif
@@ -563,8 +565,10 @@ def Statement(st: dict<any>, lnum: number, text: string, col: number,
     var in_class = InKind(st, 'class') || InKind(st, 'enum')
     var kind = in_class ? KIND_FIELD
       : cmd == 'var' || cmd == 'let' ? KIND_VARIABLE : KIND_CONSTANT
+    # The ":" of a scope, "s:name", is not the one before a type.
     var detail = arg_text !~ ':' ? ''
-      : matchstr(arg_text, '^[^=:]*:\s*\zs[^=]*\ze\%(\s*=\|$\)')->trim()
+      : substitute(arg_text, '^[sgbwtl]:\ze\h', '', '')
+        ->matchstr('^[^=:]*:\s*\zs[^=]*\ze\%(\s*=\|$\)')->trim()
     var container = Container(st)
     for name in VariableNames(arg_text)
       if cmd == 'let'
@@ -585,6 +589,9 @@ def Statement(st: dict<any>, lnum: number, text: string, col: number,
       endif
       var symbol = NewSymbol(name, kind, lnum, col,
         name_col + stridx(arg_text, name), detail)
+      if static
+        symbol.static = true
+      endif
       add(container, symbol)
       if !in_class
         Declared(st, symbol, lnum, is_vim9)
@@ -600,6 +607,9 @@ def Statement(st: dict<any>, lnum: number, text: string, col: number,
     var symbol = NewSymbol(name, in_class ? KIND_METHOD : KIND_FUNCTION,
       lnum, col, name_col, matchstr(arg_text, '(.*'))
     symbol.legacy = cmd == 'function'
+    if static
+      symbol.static = true
+    endif
     add(Container(st), symbol)
     var params = matchstrpos(arg_text, '(\zs.*')
     if params[1] >= 0
@@ -649,6 +659,9 @@ def Statement(st: dict<any>, lnum: number, text: string, col: number,
     endif
     var symbol = NewSymbol(name, TYPES[cmd], lnum, col, name_col,
       matchstr(arg_text, '^\h\w*\s*\zs.*'))
+    if abstract
+      symbol.abstract = true
+    endif
     add(Container(st), symbol)
     Open(st, cmd, symbol, lnum)
   elseif cmd == 'vim9script'

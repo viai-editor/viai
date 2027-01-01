@@ -469,8 +469,8 @@ enddef
 # Show the diagnostic nearest to the cursor, and after it how many others are
 # as near, which a long message does not push out.  Where a move stopped, it
 # is the one moved to instead, with where it is among those starting there in
-# front, which stays in place while they are gone through.  A line without one
-# is left alone rather than cleared, so this does not wipe other messages.
+# front, which stays in place while they are gone through.  On a line without
+# one only what was shown for another goes, not a message of something else.
 export def EchoAtCursor()
   var at = Stepped()
   var [where, more] = ['', '']
@@ -479,6 +479,7 @@ export def EchoAtCursor()
   else
     at = AtCursor(bufnr('%'), line('.'), col('.'))
     if at->empty()
+      util.ClearNote('diagnostic')
       return
     endif
     more = at.more > 0 ? printf(' (+%d)', at.more) : ''
@@ -490,7 +491,7 @@ export def EchoAtCursor()
   endif
   var text = printf('%s%s: %s', where, Kind(at.item).label,
     at.item->get('message', '')->substitute('\n', ' ', 'g'))
-  echo util.ForEcho(text, more)
+  util.EchoNote('diagnostic', util.ForEcho(text, more))
 enddef
 
 # What |:LspDiagPrev| and |:LspDiagNext| take, the most severe first: the
@@ -674,8 +675,7 @@ enddef
 
 # A report may point at other places that explain it, such as where a name was
 # declared before.  Those follow it in the list, indented.
-def RelatedEntries(bufnr: number, item: dict<any>,
-    encoding: string): list<dict<any>>
+def RelatedEntries(item: dict<any>, encoding: string): list<dict<any>>
   var out: list<dict<any>> = []
   for related in item->get('relatedInformation', [])
     if type(related) != v:t_dict
@@ -690,7 +690,7 @@ def RelatedEntries(bufnr: number, item: dict<any>,
     var lnum = start->get('line', 0) + 1
     var line = util.FileLines(path)->get(lnum - 1, '')
     out->add({
-      filename: path,
+      filename: util.OpenName(path),
       lnum: lnum,
       col: util.ColFromLsp(line, start->get('character', 0), encoding),
       text: '  ' .. related->get('message', '')->substitute('\n', ' ', 'g'),
@@ -736,7 +736,7 @@ def EntriesOf(path: string, bufnr: number, item: dict<any>,
   endif
   var source = item->get('source', '')
   var entries = [{
-    filename: path,
+    filename: util.OpenName(path),
     lnum: lnum,
     col: col,
     type: Kind(item).qf,
@@ -744,7 +744,7 @@ def EntriesOf(path: string, bufnr: number, item: dict<any>,
       .. item->get('message', '')->substitute('\n', ' ', 'g'),
   }]
   if bufnr > 0
-    entries += RelatedEntries(bufnr, item, encoding)
+    entries += RelatedEntries(item, encoding)
   endif
   return entries
 enddef

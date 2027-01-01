@@ -15,7 +15,7 @@ import autoload './lsp/select.vim'
 import autoload './lsp/semtok.vim'
 import autoload './lsp/util.vim'
 
-const VERSION = '0.2.066'
+const VERSION = '0.2.072'
 
 # Values of the "textDocumentSync" server capability.
 const SYNC_NONE = 0
@@ -442,6 +442,9 @@ def DiagChanged(bufnr: number)
   if win_findbuf(bufnr)->indexof((_, w) => win_id2win(w) > 0) >= 0
     redrawstatus!
   endif
+  if bufnr == bufnr('%') && util.NoteShown('diagnostic')
+    diag.EchoAtCursor()
+  endif
   BufEvent('LspDiagChanged', bufnr)
 enddef
 
@@ -733,7 +736,7 @@ def ProgressKey(id: number, key: string): bool
 enddef
 
 # The popup is gone, and what was done with it.
-def ProgressClosed(id: number, result: any)
+def ProgressClosed(id: number, _result: any)
   if id == progress_popup
     progress_popup = 0
   endif
@@ -2048,7 +2051,7 @@ def LocationItems(result: any, encoding: string): list<dict<any>>
     var lnum = start->get('line', 0) + 1
     var text = lines[path]->get(lnum - 1, '')
     items->add({
-      filename: path,
+      filename: util.OpenName(path),
       lnum: lnum,
       col: util.ColFromLsp(text, start->get('character', 0), encoding),
       text: loc->get('text', text->trim()),
@@ -2103,6 +2106,38 @@ def TaggedListEnter()
     items: [item]}, 't')
 enddef
 
+# Whether ":edit" of another file is refused in the current window.
+def EditRefused(): bool
+  if &winfixbuf
+    return true
+  endif
+  var info = getbufinfo('%')[0]
+  return info.changed != 0 && len(info.windows) == 1
+    && !(&bufhidden == 'hide' || &bufhidden->empty() && &hidden)
+    && !&autowriteall && !&confirm
+enddef
+
+# Edit "path" in the current window.  Reports the error and returns false when
+# that is refused.
+def EditFile(path: string, mods: string = ''): bool
+  if util.SamePath(path, bufname('%'))
+    return true
+  endif
+  var cmd = mods .. ' edit ' .. fnameescape(util.OpenName(path))
+  if !EditRefused()
+    # Inside :try the message about a swap file would abort the command.
+    execute cmd
+    return true
+  endif
+  try
+    execute cmd
+  catch
+    util.ErrorMsg(v:exception->substitute('^Vim(\a\+):', '', ''))
+    return false
+  endtry
+  return true
+enddef
+
 # Four requests have this shape: what comes back is a place to go to.
 def JumpTo(method: string, provider: string, what: string, mods: string)
   var cl = ReadyClient(provider, what)
@@ -2119,16 +2154,18 @@ def JumpTo(method: string, provider: string, what: string, mods: string)
     PushTag(from)
     # CTRL-O leads back too, where the jump stays in the file.
     normal! m'
-    var path = util.UriToPath(loc.uri)->util.OpenName()
+    var path = util.UriToPath(loc.uri)
     if mods =~ SPLIT_MODS
-      execute mods 'split' fnameescape(path)
-    elseif !util.SamePath(path, bufname('%'))
-      execute mods 'edit' fnameescape(path)
+      execute mods 'split' fnameescape(util.OpenName(path))
+    elseif !EditFile(path, mods)
+      return
     endif
     var [lnum, col] = util.PosFromLsp(bufnr('%'),
       loc->get('range', {})->get('start', {}), cl.encoding)
     cursor(lnum, col)
     normal! zv
+    # A callback that moves the cursor leaves the status line as it was.
+    redrawstatus
   })
 enddef
 
@@ -2160,7 +2197,7 @@ enddef
 
 # For 'tagfunc', which wants the list on the spot, hence RequestSync().  Only
 # a jump from the cursor is answered; see |lsp-tagfunc|.
-export def TagFunc(pattern: string, flags: string, info: dict<any>): any
+export def TagFunc(pattern: string, flags: string, _info: dict<any>): any
   # Completion comes with "c" as well, and "i" on top of it.
   if flags !~ 'c' || flags =~ 'i'
     return NoTags()
@@ -2179,7 +2216,7 @@ export def TagFunc(pattern: string, flags: string, info: dict<any>): any
   # A line number on its own would stop in the first column.
   return items->mapnew((_, it) => ({
     name: pattern,
-    filename: util.OpenName(it.filename),
+    filename: it.filename,
     cmd: printf('call cursor(%d, %d)', it.lnum, it.col),
   }))
 enddef
@@ -2378,6 +2415,8 @@ enddef
 def LoadedBufnr(path: string): number
   var bufnr = bufadd(util.OpenName(path))
   if !bufloaded(bufnr)
+    # Before loading, so that an autocommand can still take it off the list.
+    setbufvar(bufnr, '&buflisted', true)
     bufload(bufnr)
   endif
   return bufnr
@@ -3038,7 +3077,7 @@ export def OpenDocumentLink()
       return
     endif
     if target =~? '^file://'
-      execute 'edit ' .. fnameescape(util.UriToPath(target)->util.OpenName())
+      EditFile(util.UriToPath(target))
     else
       execute 'URLOpen ' .. target
     endif
@@ -4318,6 +4357,13 @@ enddef
 # given up on does not land in the next one.
 var workspace_asked = 0
 
+# Take away the message about reading the workspace once no server is at it.
+def ClearReading()
+  if clients->values()->indexof((_, cl) => cl.workspace_reading >= 0) < 0
+    util.ClearNote('workspace')
+  endif
+enddef
+
 def ForgetWorkspacePull(cl: dict<any>)
   if !cl.workspace_token->empty()
     ForgetPartial(cl.workspace_token)
@@ -4326,6 +4372,7 @@ def ForgetWorkspacePull(cl: dict<any>)
   cl.workspace_token = ''
   cl.workspace_work = ''
   cl.workspace_reading = -1
+  ClearReading()
 enddef
 
 def StopWorkspacePull(cl: dict<any>)
@@ -4523,6 +4570,7 @@ def WorkspaceChanged(cl: dict<any>)
 enddef
 
 def WorkspaceRead(cl: dict<any>)
+  ClearReading()
   if cl.workspace_list == 0
     return
   endif
@@ -4583,7 +4631,7 @@ export def WorkspaceDiagnostics()
     copen
   endif
   if !note->empty()
-    echo util.ForEcho(note)
+    util.EchoNote('workspace', util.ForEcho(note))
   endif
 enddef
 
@@ -4669,7 +4717,9 @@ def ShowDocument(params: any, encoding: string): bool
     # Not a file, so there is no window to put it in.
     return OpenExternal(uri)
   endif
-  execute 'edit ' .. fnameescape(util.OpenName(path))
+  if !EditFile(path)
+    return false
+  endif
   var where = params->get('selection', {})
   if type(where) == v:t_dict && type(where->get('start', 0)) == v:t_dict
     cursor(util.PosFromLsp(bufnr('%'), where.start, encoding))
@@ -4758,9 +4808,32 @@ def OnRequest(cl: dict<any>, method: string, params: any,
   return true
 enddef
 
+# What a server that exited without having been stopped has shown is taken
+# away.  The server itself is kept, for |:LspLog| to tell what happened.
+def OnExit(cl: dict<any>)
+  ForgetProgress(cl)
+  var key = ClientKey(cl.name, cl.root)
+  if cl.stopping || clients->get(key, {}) isnot cl
+    return
+  endif
+  cl.diagnostics = {}
+  ForgetWorkspacePull(cl)
+  diag.Forget(key)->foreach((_, nr) => DiagChanged(nr))
+  if cl.workspace_list != 0
+    RefreshWorkspaceList(cl.workspace_list)
+  endif
+  for doc in cl.documents->values()
+    hl.Clear(doc.bufnr)
+    inlay.Clear(doc.bufnr)
+    lens.Clear(doc.bufnr)
+    link.Clear(doc.bufnr)
+    semtok.Clear(doc.bufnr)
+  endfor
+enddef
+
 lspclient.SetNotifyHandler(OnNotify)
 lspclient.SetRequestHandler(OnRequest)
-lspclient.SetExitHandler(ForgetProgress)
+lspclient.SetExitHandler(OnExit)
 
 # test/run sets this to have every :def compiled as the script is read.
 if $LSP_COMPILE_CHECK != ''
