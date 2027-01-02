@@ -1,4 +1,4 @@
-*viai.txt*	For ViAI version 1.0.  Last change: 2026 Dec 26
+*viai.txt*	For ViAI version 1.0.  Last change: 2027 Jan 02
 
 
 		  VIAI REFERENCE MANUAL
@@ -22,9 +22,10 @@ where it mentions Vim.
 9. Function interface		|viai-functions|
 10. Additional features		|viai-additional-features|
 11. Language interfaces		|viai-interfaces|
-12. License			|viai-license|
-13. Credits			|viai-credits|
-14. Sponsoring			|viai-sponsor|
+12. Removed plugins		|viai-removed-plugins|
+13. License			|viai-license|
+14. Credits			|viai-credits|
+15. Sponsoring			|viai-sponsor|
 
 ==============================================================================
 1. Development policy				*viai-policy*
@@ -302,7 +303,33 @@ Lua, MzScheme, Perl, Python 2, Ruby and Tcl interfaces with a warning.
 uses Python 3.
 
 ==============================================================================
-12. License					*viai-license*
+12. Removed plugins				*viai-removed-plugins*
+
+ViAI does not come with these standard plugins of Vim:
+
+	getscript	update scripts from www.vim.org
+	logiPat		Boolean logic in search patterns
+	tar		browse tar files
+	vimball		create and unpack vimball archives
+	zip		browse zip files
+
+Most of this can be done with a plugin manager or with other programs.
+Opening a file made by someone else with the tar, vimball or zip plugin has
+caused several security problems in Vim.
+
+To list the files in an archive and to show one of them, use the "tar" and
+"unzip" commands: >
+	tar tzf foo.tar.gz
+	tar xzOf foo.tar.gz path/to/file | viai -
+	unzip -l foo.zip
+	unzip -p foo.zip path/to/file | viai -
+<
+To use one of the plugins anyway, copy its files from the "plugin" and
+"autoload" directories of Vim's runtime files to the same directories in your
+'runtimepath'.
+
+==============================================================================
+13. License					*viai-license*
 
 Changes made in ViAI after the initial import are licensed under the Apache
 License 2.0.  Code imported from Vim is licensed under the Vim license, see
@@ -322,7 +349,7 @@ To contact the ViAI maintainer, open an issue at:
 	https://github.com/viai-editor/viai/issues
 
 ==============================================================================
-13. Credits					*viai-credits*
+14. Credits					*viai-credits*
 
 Most of Vim was created by Bram Moolenaar.  Many thanks to him and to everyone
 who has contributed to Vim, see |credits|.
@@ -330,7 +357,7 @@ who has contributed to Vim, see |credits|.
 ViAI is maintained by Hirohito Higashi (h-east).
 
 ==============================================================================
-14. Sponsoring					*viai-sponsor*
+15. Sponsoring					*viai-sponsor*
 
 If you find ViAI useful, you can sponsor its maintainer on GitHub Sponsors:
 	https://github.com/sponsors/h-east

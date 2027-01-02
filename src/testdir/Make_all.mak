@@ -248,7 +248,6 @@ NEW_TESTS = \
 	test_plugin_ccomplete \
 	test_plugin_comment \
 	test_plugin_csscomplete \
-	test_plugin_glvs \
 	test_plugin_gnat \
 	test_plugin_helpcurwin \
 	test_plugin_helptoc \
@@ -261,13 +260,10 @@ NEW_TESTS = \
 	test_plugin_phpcomplete \
 	test_plugin_python3complete \
 	test_plugin_rubycomplete \
-	test_plugin_tar \
 	test_plugin_termdebug \
 	test_plugin_tohtml \
 	test_plugin_tutor \
-	test_plugin_vimball \
 	test_plugin_vimgoto \
-	test_plugin_zip \
 	test_plus_arg_edit \
 	test_popup \
 	test_popupwin \
@@ -539,7 +535,6 @@ NEW_TESTS_RES = \
 	test_plugin_ccomplete.res \
 	test_plugin_comment.res \
 	test_plugin_csscomplete.res \
-	test_plugin_glvs.res \
 	test_plugin_gnat.res \
 	test_plugin_helpcurwin.res \
 	test_plugin_helptoc.res \
@@ -552,13 +547,10 @@ NEW_TESTS_RES = \
 	test_plugin_phpcomplete.res \
 	test_plugin_python3complete.res \
 	test_plugin_rubycomplete.res \
-	test_plugin_tar.res \
 	test_plugin_termdebug.res \
 	test_plugin_tohtml.res \
 	test_plugin_tutor.res \
-	test_plugin_vimball.res \
 	test_plugin_vimgoto.res \
-	test_plugin_zip.res \
 	test_plus_arg_edit.res \
 	test_popup.res \
 	test_popupwin.res \

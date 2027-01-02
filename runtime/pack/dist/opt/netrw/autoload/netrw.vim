@@ -2286,21 +2286,7 @@ function s:NetrwGetFile(readcmd, tfile, method)
         call s:NetrwBufRename(tfile)
 
         " edit temporary file (ie. read the temporary file in)
-        if     rfile =~ '\.zip$'
-            call zip#Browse(tfile)
-        elseif rfile =~ '\.tar$'
-            call tar#Browse(tfile)
-        elseif rfile =~ '\.tar\.gz$'
-            call tar#Browse(tfile)
-        elseif rfile =~ '\.tar\.bz2$'
-            call tar#Browse(tfile)
-        elseif rfile =~ '\.tar\.xz$'
-            call tar#Browse(tfile)
-        elseif rfile =~ '\.txz$'
-            call tar#Browse(tfile)
-        else
-            NetrwKeepj e!
-        endif
+        NetrwKeepj e!
 
         " rename buffer back to remote filename
         call s:NetrwBufRename(rfile)

@@ -240,14 +240,8 @@ SRC_ALL =	\
 		src/testdir/samples/*.swp \
 		src/testdir/samples/*.txt \
 		src/testdir/samples/*.vim \
-		src/testdir/samples/evil.zip \
-		src/testdir/samples/evil.tar \
-		src/testdir/samples/poc.zip \
-		src/testdir/samples/sample.tar \
-		src/testdir/samples/test.zip \
 		src/testdir/samples/test000 \
 		src/testdir/samples/test_undo.txt.undo \
-		src/testdir/samples/testa.zip \
 		src/testdir/samples/crypt_utf8_test.txt \
 		src/testdir/samples/uncrypt_utf8_test.txt \
 		src/testdir/sautest/autoload/*.vim \

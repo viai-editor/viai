@@ -829,9 +829,10 @@ is a filename whose extension is either ".jar" or ".zip", e.g.: >
 	let g:ftplugin_java_source_path = '/path/to/src.jar'
 	let g:ftplugin_java_source_path = '/path/to/src.zip'
 <
-and the |zip| plugin has already been sourced, the |gf| command can be used to
-open the archive and the |n| command can be used to look for the selected type
-and the <Return> key can be used to load a listed file.
+and the zip plugin of Vim has already been sourced (ViAI does not come with
+it, see |viai-removed-plugins|), the |gf| command can be used to open the
+archive and the |n| command can be used to look for the selected type and the
+<Return> key can be used to load a listed file.
 
 Note that the effect of using the "gf" command WITHIN a buffer loaded with the
 Zip plugin depends on the version of the Zip plugin.  For the Zip plugin

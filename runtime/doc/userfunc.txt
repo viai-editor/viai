@@ -593,8 +593,8 @@ In |Vim9| script you will get error *E1263* if you define a function with
 a "#" character in the name.  You should use a name without "#" and use
 `:export`.
 
-Hint: If you distribute a bunch of scripts you can pack them together with the
-|vimball| utility.  Also read the user manual |distribute-script|.
+Hint: If you distribute a bunch of scripts read the user manual
+|distribute-script|.
 
 
  vim:tw=78:ts=8:noet:ft=help:norl:

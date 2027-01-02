@@ -226,10 +226,10 @@ is wasting time.
 In the Python interface vim.eval() also handles Dictionaries and Lists.
 |python-eval| (G. Sumner Hayes)
 
-The |getscript| plugin was added as a convenient way to update scripts from
+The getscript plugin was added as a convenient way to update scripts from
 www.vim.org automatically. (Charles Campbell)
 
-The |vimball| plugin was added as a convenient way to distribute a set of
+The vimball plugin was added as a convenient way to distribute a set of
 files for a plugin (plugin file, autoload script, documentation). (Charles
 Campbell)
 
