@@ -881,6 +881,12 @@ static int viai_included_patches[] =
 static int included_patches[] =
 {   /* Add new patch number below this line */
 /**/
+    1649,
+/**/
+    1648,
+/**/
+    1647,
+/**/
     1646,
 /**/
     1645,
