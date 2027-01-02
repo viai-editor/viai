@@ -5,8 +5,6 @@ automatically when the function is invoked.  See ":help autoload".
 
 gzip.vim	for editing compressed files
 netrw*.vim	browsing (remote) directories and editing remote files
-tar.vim		browsing tar files
-zip.vim		browsing zip files
 paste.vim	common code for mswin.vim, menu.vim and macmap.vim
 spellfile.vim	downloading of a missing spell file
 

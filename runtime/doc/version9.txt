@@ -41770,7 +41770,7 @@ Functions: ~
   for redrawing events.
 
 Plugins~
-- |zip| plugin works with PowerShell Core.
+- zip plugin works with PowerShell Core.
 
 Platform specific ~
 - MS-Winodws: Paths like "\Windows" and "/Windows" are now considered to be

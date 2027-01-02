@@ -68,16 +68,11 @@ DOCS = \
 	os_vms.txt \
 	os_win32.txt \
 	pattern.txt \
-	pi_getscript.txt \
 	pi_gzip.txt \
-	pi_logipat.txt \
 	pi_netrw.txt \
 	pi_paren.txt \
 	pi_spec.txt \
-	pi_tar.txt \
 	pi_tutor.txt \
-	pi_vimball.txt \
-	pi_zip.txt \
 	popup.txt \
 	print.txt \
 	quickfix.txt \
@@ -225,16 +220,11 @@ HTMLS = \
 	os_vms.html \
 	os_win32.html \
 	pattern.html \
-	pi_getscript.html \
 	pi_gzip.html \
-	pi_logipat.html \
 	pi_netrw.html \
 	pi_paren.html \
 	pi_spec.html \
-	pi_tar.html \
 	pi_tutor.html \
-	pi_vimball.html \
-	pi_zip.html \
 	popup.html \
 	print.html \
 	quickfix.html \
