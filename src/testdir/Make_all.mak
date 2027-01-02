@@ -248,6 +248,7 @@ NEW_TESTS = \
 	test_plugin_ccomplete \
 	test_plugin_comment \
 	test_plugin_csscomplete \
+	test_plugin_dirlist \
 	test_plugin_gnat \
 	test_plugin_helpcurwin \
 	test_plugin_helptoc \
@@ -535,6 +536,7 @@ NEW_TESTS_RES = \
 	test_plugin_ccomplete.res \
 	test_plugin_comment.res \
 	test_plugin_csscomplete.res \
+	test_plugin_dirlist.res \
 	test_plugin_gnat.res \
 	test_plugin_helpcurwin.res \
 	test_plugin_helptoc.res \

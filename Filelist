@@ -839,6 +839,12 @@ RT_ALL =	\
 		runtime/pack/dist/opt/comment/doc/comment.txt \
 		runtime/pack/dist/opt/comment/doc/tags \
 		runtime/pack/dist/opt/comment/autoload/comment.vim \
+		runtime/pack/dist/opt/dirlist.vim/LICENSE \
+		runtime/pack/dist/opt/dirlist.vim/autoload/dirlist.vim \
+		runtime/pack/dist/opt/dirlist.vim/doc/dirlist.txt \
+		runtime/pack/dist/opt/dirlist.vim/doc/tags \
+		runtime/pack/dist/opt/dirlist.vim/plugin/dirlist.vim \
+		runtime/pack/dist/opt/dirlist.vim/syntax/dirlist.vim \
 		runtime/pack/dist/opt/dvorak/plugin/dvorak.vim \
 		runtime/pack/dist/opt/dvorak/dvorak/enable.vim \
 		runtime/pack/dist/opt/dvorak/dvorak/disable.vim \

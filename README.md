@@ -87,6 +87,8 @@ ViAI has these features that Vim does not have:
 * The [mcp.viai](https://github.com/viai-editor/mcp.viai) package: a server of
   the Model Context Protocol, which gives an AI tool the ViAI help and a check
   of Vim scripts, see `:help package-mcp.viai`.
+* [dirlist.vim](https://github.com/h-east/dirlist.vim): a plugin that lists the
+  files in a directory.  It is only used when netrw is not loaded.
 * The "mcp" channel mode, see `:help model-context-protocol`.
 
 These things work differently:

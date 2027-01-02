@@ -289,6 +289,10 @@ ViAI has these features that Vim does not have:
 |package-mcp.viai|
 	The mcp.viai package, a server of the Model Context Protocol.
 
+|dirlist.txt|
+	A plugin that lists the files in a directory.  It is only used when
+	|netrw| is not loaded.
+
 |model-context-protocol|
 	The "mcp" channel mode.
 
