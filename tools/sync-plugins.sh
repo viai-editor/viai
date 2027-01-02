@@ -1,11 +1,12 @@
 #!/bin/bash
-# Copy lsp.vim, vim9ls and mcp.viai into runtime/pack/dist/opt/.
+# Copy dirlist.vim, lsp.vim, vim9ls and mcp.viai into runtime/pack/dist/opt/.
 #
-# Usage: tools/sync-plugins.sh [-n | -m {file}] {lsp.vim-repo} {vim9ls-repo}
-#		{mcp.viai-repo}
+# Usage: tools/sync-plugins.sh [-n | -m {file}] {dirlist.vim-repo}
+#		{lsp.vim-repo} {vim9ls-repo} {mcp.viai-repo}
 #
-# Each argument is a git clone of https://github.com/h-east/lsp.vim,
-# https://github.com/h-east/vim9ls or https://github.com/viai-editor/mcp.viai.
+# Each argument is a git clone of https://github.com/h-east/dirlist.vim,
+# https://github.com/h-east/lsp.vim, https://github.com/h-east/vim9ls or
+# https://github.com/viai-editor/mcp.viai.
 # The files committed at its HEAD replace the package directory, except those
 # only needed to develop the plugin.  doc/tags is made with :helptags of
 # src/viai, since the one committed may lag behind the help.  Nothing is done
@@ -24,8 +25,8 @@ set -eu
 
 usage()
 {
-    echo "Usage: $0 [-n | -m {file}] {lsp.vim-repo} {vim9ls-repo}" \
-        "{mcp.viai-repo}" >&2
+    echo "Usage: $0 [-n | -m {file}] {dirlist.vim-repo} {lsp.vim-repo}" \
+        "{vim9ls-repo} {mcp.viai-repo}" >&2
     exit 1
 }
 
@@ -39,7 +40,7 @@ while getopts nm: opt; do
     esac
 done
 shift $((OPTIND - 1))
-if [ $# -ne 3 ] || { [ $compare_only -eq 1 ] && [ -n "$msg_file" ]; }; then
+if [ $# -ne 4 ] || { [ $compare_only -eq 1 ] && [ -n "$msg_file" ]; }; then
     usage
 fi
 if [ -n "$msg_file" ]; then
@@ -47,8 +48,10 @@ if [ -n "$msg_file" ]; then
 fi
 
 # The package of each plugin and its script with VERSION.
-packages=(lsp.vim vim9ls mcp.viai)
-scripts=(autoload/lsp.vim autoload/vim9ls.vim autoload/mcpviai.vim)
+# A plugin that only works with ViAI comes last.
+packages=(dirlist.vim lsp.vim vim9ls mcp.viai)
+scripts=(autoload/dirlist.vim autoload/lsp.vim autoload/vim9ls.vim
+    autoload/mcpviai.vim)
 repos=()
 for arg in "$@"; do
     repos+=("$(cd "$arg" && pwd)")

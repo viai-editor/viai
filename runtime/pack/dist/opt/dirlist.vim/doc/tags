@@ -1,0 +1,15 @@
+dirlist-:Explore	dirlist.txt	/*dirlist-:Explore*
+dirlist-ai	dirlist.txt	/*dirlist-ai*
+dirlist-author	dirlist.txt	/*dirlist-author*
+dirlist-contents	dirlist.txt	/*dirlist-contents*
+dirlist-customize	dirlist.txt	/*dirlist-customize*
+dirlist-introduction	dirlist.txt	/*dirlist-introduction*
+dirlist-keys	dirlist.txt	/*dirlist-keys*
+dirlist-license	dirlist.txt	/*dirlist-license*
+dirlist-netrw	dirlist.txt	/*dirlist-netrw*
+dirlist-open	dirlist.txt	/*dirlist-open*
+dirlist.txt	dirlist.txt	/*dirlist.txt*
+g:loaded_dirlist	dirlist.txt	/*g:loaded_dirlist*
+hl-dirlistDirectory	dirlist.txt	/*hl-dirlistDirectory*
+hl-dirlistKeys	dirlist.txt	/*hl-dirlistKeys*
+hl-dirlistLink	dirlist.txt	/*hl-dirlistLink*

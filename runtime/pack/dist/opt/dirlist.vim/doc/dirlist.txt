@@ -1,0 +1,124 @@
+*dirlist.txt*	A list of the files in a directory, to open one of them
+
+==============================================================================
+CONTENTS					*dirlist-contents*
+
+1. Introduction			|dirlist-introduction|
+2. Opening a list		|dirlist-open|
+3. Keys in the list		|dirlist-keys|
+4. Customizing			|dirlist-customize|
+5. Author			|dirlist-author|
+6. AI				|dirlist-ai|
+7. License			|dirlist-license|
+
+==============================================================================
+1. Introduction					*dirlist-introduction*
+
+When a directory is edited, this plugin lists what is in it, one name per
+line.  The first line is "../" when there is a parent directory.  The
+directories come before the files and have a "/" at the end, and so does a
+link to a directory.  Links are underlined.  Hidden files are listed too.
+
+The name of the buffer is the directory with a path separator at the end.
+
+The plugin does not create, delete, rename or copy files.
+
+It needs ViAI, or Vim 9.2 or later.
+
+							*dirlist-netrw*
+When |netrw| is loaded, it takes care of directories and has its own
+|:Explore| command.  To use this plugin instead, put this in your vimrc: >vim9
+	g:loaded_netrwPlugin = 1
+<
+For legacy Vim script: >vim
+	let g:loaded_netrwPlugin = 1
+<
+netrw then no longer opens files on other machines, and |spellfile.vim| does
+not download spell files.
+
+==============================================================================
+2. Opening a list				*dirlist-open*
+
+Edit the directory with any command, or name it when starting the editor: >
+	:edit src
+	:vsplit ~/work
+<
+							*dirlist-:Explore*
+:Explore [dir]		List the files in [dir].  Without [dir], list the
+			directory of the current file, with the cursor on that
+			file, or the current directory when the buffer does
+			not have a file name.
+			The window is split when the buffer was changed and
+			'hidden' is off.
+
+==============================================================================
+3. Keys in the list				*dirlist-keys*
+
+<CR>		Open the file or directory under the cursor.
+o		The same, in a new window below.
+O		The same, in a new window above.
+v		The same, in a new window on the right.
+V		The same, in a new window on the left.
+t		The same, in a new tab page after the current one.
+T		The same, in a new tab page before the current one.
+-		List the parent directory, with the cursor on the directory
+		that you came from.  After opening a link to a directory this
+		is the directory that contains the link.
+CTRL-L		Read the directory again and redraw the screen.
+g?		Open this help.
+
+The name and version of the plugin and the main keys are shown after "../", as
+far as they fit in the window.  This is virtual text and not part of the line.
+
+A list in a hidden buffer is not updated when files are added or removed.  Use
+CTRL-L or `:edit` to update it.
+
+The current directory does not change when going to another directory.  To
+change it to the listed directory: >
+	:cd %
+<
+
+==============================================================================
+4. Customizing					*dirlist-customize*
+
+						*g:loaded_dirlist*
+To not load the plugin, put this in your vimrc: >vim9
+	g:loaded_dirlist = 1
+<
+For legacy Vim script: >vim
+	let g:loaded_dirlist = 1
+<
+The 'filetype' of a list is "dirlist".  Use it to add a mapping or to set an
+option: >vim
+	autocmd FileType dirlist nmap <buffer> l <CR>
+<
+						*hl-dirlistDirectory*
+The names of directories are highlighted with dirlistDirectory, which is
+linked to |hl-Directory|.
+						*hl-dirlistLink*
+Symbolic links are highlighted with dirlistLink, which adds a curly underline,
+or a straight one when the terminal does not support it, see |undercurl|.
+						*hl-dirlistKeys*
+The text shown after "../" is highlighted with dirlistKeys, which is linked
+to Comment, see |group-name|.
+
+This mapping makes "-" list the directory of the current file: >vim
+	nnoremap - <Cmd>Explore<CR>
+
+==============================================================================
+5. Author					*dirlist-author*
+
+Hirohito Higashi <h.east.727@gmail.com>
+
+==============================================================================
+6. AI						*dirlist-ai*
+
+This plugin is developed with the support of AI (Claude).
+
+==============================================================================
+7. License					*dirlist-license*
+
+The Vim license, see |license|.
+
+==============================================================================
+ vim:tw=78:ts=8:noet:ft=help:norl:
